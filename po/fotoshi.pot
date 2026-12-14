@@ -1,0 +1,311 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR Fotoshi contributors
+# This file is distributed under the same license as the fotoshi package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: fotoshi 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/fotoshi-labs/fotoshi-josm/issues\n"
+"POT-Creation-Date: 2026-11-11 15:50+0100\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/Photo.java:73
+#, java-format
+msgid "Capture date unknown"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:443
+#, java-format
+msgid "Captured: {0}"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:135
+#, java-format
+msgid "Centre on this photo''s recorded location; positional accuracy varies"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/Photo.java:87
+#, java-format
+msgid "Creator unknown"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:487
+#, java-format
+msgid ""
+"Drag a rectangle around the text on the photo, then choose Extract text."
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:158
+#, java-format
+msgid ""
+"Drag a rectangle on the photo, then extract its text. Review the result "
+"before copying; no tags are changed."
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:30
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:481
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:504
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:525
+#, java-format
+msgid "Extract text"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:519
+#, java-format
+msgid "Extracted text"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:494
+#, java-format
+msgid "Extracting…"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:133
+#, java-format
+msgid "Fit the loaded OSM line or polygon; otherwise centre on the place"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:53
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/FotoshiPlugin.java:42
+#, java-format
+msgid "Fotoshi Coverage"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/Place.java:29
+msgid "Fotoshi contributors"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:343
+#, java-format
+msgid ""
+"Fotoshi photographed places. Use native layer visibility and opacity "
+"controls."
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:20
+#, java-format
+msgid "Fotoshi · Photos"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/Photo.java:90
+#, java-format
+msgid "Licence unspecified"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:164
+#, java-format
+msgid "Loading photographed places…"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:440
+#, java-format
+msgid "Loading public photo rendition…"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:252
+#, java-format
+msgid "Loading this place''s photos…"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:394
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:395
+#, java-format
+msgid "Next thumbnails"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:277
+#, java-format
+msgid "No available public photos for this place"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/Place.java:45
+#, java-format
+msgid "OSM {0}"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:32
+#, java-format
+msgid "Open on Fotoshi"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:188
+#, java-format
+msgid "Open the selected photo on Fotoshi"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:166
+#, java-format
+msgid "Open the selected photo or place with its report dialog on Fotoshi"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/Place.java:27
+msgid "OpenStreetMap"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/Place.java:28
+msgid "Overture Maps"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/Photo.java:36
+#, java-format
+msgid "Photo by {0} - {1}"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:338
+#, java-format
+msgid "Photo {0}"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:416
+#, java-format
+msgid "Photo {0} of {2}"
+msgid_plural "Photos {0}–{1} of {2}"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:22
+#, java-format
+msgid "Photographed objects"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/Place.java:129
+#, java-format
+msgid "Photographed place"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:327
+#, java-format
+msgid ""
+"Photographed places · OpenStreetMap / Fotoshi contributors / Overture Maps"
+msgstr ""
+
+#. TRANSLATORS: Origin of the mapped place/feature, not the photographer or photo licence.
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:247
+#, java-format
+msgid "Place source"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:161
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:197
+#, java-format
+msgid "Places ready · select a photographed place"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:316
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:317
+#, java-format
+msgid "Previous thumbnails"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:472
+#, java-format
+msgid "Public image unavailable. Use Reload to try again."
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:25
+#, java-format
+msgid "Read-only mapping reference"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:64
+#, java-format
+msgid "Reload"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:116
+#, java-format
+msgid "Reload this place''s photo data after a loading failure"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:172
+#, java-format
+msgid "Report photo…"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:179
+#, java-format
+msgid "Report place…"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:31
+#, java-format
+msgid "Report…"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:350
+#, java-format
+msgid "Retry coverage"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:515
+#, java-format
+msgid "Review the extracted text before copying."
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoCanvas.java:18
+#, java-format
+msgid "Select a photographed object on the map"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/FotoshiPlugin.java:44
+#, java-format
+msgid "Show photographed-object coverage"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:198
+#, java-format
+msgid "Some place tiles unavailable · Retry to try again"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:514
+#, java-format
+msgid "Some text was unreadable. Review before copying."
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:529
+#, java-format
+msgid "Text extraction failed: {0}. Try again when ready."
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:297
+#, java-format
+msgid "The selected photo is no longer available"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:302
+#, java-format
+msgid "This place''s photos are unavailable. Use Reload when ready."
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/Place.java:30
+msgid "Unspecified"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:148
+#, java-format
+msgid "Zoom in to load photographed objects (maximum 12 tiles)."
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:28
+#, java-format
+msgid "Zoom to photo"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:27
+#, java-format
+msgid "Zoom to place"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:447
+#, java-format
+msgid "{0} · Photo {1} of {2}"
+msgstr ""
