@@ -10,6 +10,25 @@ public final class CoreTest {
   private CoreTest() {}
 
   public static void main(String[] args) throws Exception {
+    javax.swing.SwingUtilities.invokeAndWait(
+        () -> {
+          var table = new TagReviewTable(Map.of("landuse", "flowerbed"));
+          table.setValueAt(false, 0, 0);
+          var add = (javax.swing.JButton) table.panel().getComponent(2);
+          add.doClick();
+          table.setValueAt("natural", 1, 1);
+          table.setValueAt("plant", 1, 2);
+          var tags = table.values();
+          check(tags.equals(Map.of("natural", "plant")), "Edited checked tags replace flowerbed");
+          check(
+              AddPlaceAction.supports(
+                  tags, org.openstreetmap.josm.gui.tagging.presets.TaggingPresetType.NODE),
+              "Plant can be created as point");
+          check(
+              !AddPlaceAction.supports(
+                  tags, org.openstreetmap.josm.gui.tagging.presets.TaggingPresetType.CLOSEDWAY),
+              "Plant cannot select nearby park area");
+        });
     check(CoverageTile.typedOsmId("43373145", "w").equals("w43373145"), "typed tile identity");
     check(CoverageTile.typedOsmId("43373145", "").isEmpty(), "never guess bare identity");
     check(
@@ -66,7 +85,8 @@ public final class CoreTest {
             .equals("https://cdn.fotoshi.com/images/photo-123-1280.jpeg?v=rev"),
         "large default becomes 1280 with its revision");
     check(MediaGrant.detailFilename(largePhoto).equals("photo-123-2048.jpeg"), "exact detail name");
-    String signed = "https://cdn.fotoshi.com/browse/images/photo-123-2048.jpeg?Signature=example%7E_";
+    String signed =
+        "https://cdn.fotoshi.com/browse/images/photo-123-2048.jpeg?Signature=example%7E_";
     check(
         MediaGrant.checkedGrant(signed, "photo-123-2048.jpeg").equals(signed), "signed detail URL");
     for (String badGrant :

@@ -3,7 +3,6 @@ package org.openstreetmap.josm.plugins.fotoshi_official;
 
 import static org.openstreetmap.josm.tools.I18n.tr;
 
-import java.awt.GridLayout;
 import java.util.*;
 import java.util.function.BooleanSupplier;
 import java.util.function.Supplier;
@@ -23,7 +22,13 @@ final class AddPlaceAction {
   private final JButton button = new JButton(tr("Add place to OSM…"));
   private Drawing drawing;
 
-  private record Drawing(Place place, Photo photo, DataSet data, Set<Way> before, boolean area) {}
+  private record Drawing(
+      Place place,
+      Photo photo,
+      DataSet data,
+      Set<Way> before,
+      boolean area,
+      Map<String, String> tags) {}
 
   AddPlaceAction(Supplier<Place> place, Supplier<Photo> photo, BooleanSupplier loaded) {
     this.place = place;
@@ -49,8 +54,9 @@ final class AddPlaceAction {
     return MainApplication.getLayerManager().getEditDataSet();
   }
 
-  static boolean supports(Place p, TaggingPresetType type) {
-    var presets = TaggingPresets.getMatchingPresets(null, p.presetTags(), false);
+  static boolean supports(Map<String, String> tags, TaggingPresetType type) {
+    if ("plant".equals(tags.get("natural"))) return type == TaggingPresetType.NODE;
+    var presets = TaggingPresets.getMatchingPresets(null, tags, false);
     return presets.isEmpty()
         || presets.stream().anyMatch(preset -> preset.typeMatches(Set.of(type)));
   }
@@ -73,17 +79,40 @@ final class AddPlaceAction {
       finishDrawing(p, data);
       return;
     }
+    var proposed = new LinkedHashMap<>(p.presetTags());
+    proposed.put("ref:fotoshi", p.fid());
+    if (image != null) proposed.put("fotoshi", image.id());
+    var table = new TagReviewTable(proposed);
+    Map<String, String> tags;
+    while (true) {
+      if (JOptionPane.showConfirmDialog(
+              button, table.panel(), tr("Review tags"), JOptionPane.OK_CANCEL_OPTION)
+          != JOptionPane.OK_OPTION) return;
+      try {
+        tags = table.values();
+        break;
+      } catch (IllegalArgumentException error) {
+        JOptionPane.showMessageDialog(button, error.getMessage());
+      }
+    }
+    if (p != place.get() || data != editData() || data.isLocked() || alreadyLinked(p, data)) return;
+    chooseGeometry(p, image, data, tags);
+  }
+
+  private void chooseGeometry(Place p, Photo image, DataSet data, Map<String, String> tags) {
     var selected = data.getSelected();
     var target = selected.size() == 1 ? selected.iterator().next() : null;
     var options = new LinkedHashMap<String, Runnable>();
-    if (target != null && target.isUsable() && supports(p, TaggingPresetType.forPrimitive(target)))
-      options.put(tr("Use selected object"), () -> review(p, image, data, target, false));
-    if (supports(p, TaggingPresetType.NODE))
-      options.put(tr("Create point"), () -> review(p, image, data, new Node(p.location()), true));
-    if (supports(p, TaggingPresetType.WAY))
-      options.put(tr("Draw line"), () -> startDrawing(p, image, data, false));
-    if (supports(p, TaggingPresetType.CLOSEDWAY))
-      options.put(tr("Draw area"), () -> startDrawing(p, image, data, true));
+    if (supports(tags, TaggingPresetType.NODE))
+      options.put(tr("Create point"), () -> apply(p, data, new Node(p.location()), true, tags));
+    if (supports(tags, TaggingPresetType.WAY))
+      options.put(tr("Draw line"), () -> startDrawing(p, image, data, false, tags));
+    if (supports(tags, TaggingPresetType.CLOSEDWAY))
+      options.put(tr("Draw area"), () -> startDrawing(p, image, data, true, tags));
+    if (target != null
+        && target.isUsable()
+        && supports(tags, TaggingPresetType.forPrimitive(target)))
+      options.put(tr("Use selected object"), () -> reviewExisting(p, data, target, tags));
     if (options.isEmpty()) {
       JOptionPane.showMessageDialog(
           button, tr("Select an existing object that matches this preset."));
@@ -116,7 +145,8 @@ final class AddPlaceAction {
         .anyMatch(place.fid()::equals);
   }
 
-  private void startDrawing(Place p, Photo image, DataSet data, boolean area) {
+  private void startDrawing(
+      Place p, Photo image, DataSet data, boolean area, Map<String, String> tags) {
     var map = MainApplication.getMap();
     if (map == null) return;
     for (var control : map.allMapModeButtons) {
@@ -124,7 +154,7 @@ final class AddPlaceAction {
       var before = Set.copyOf(data.getWays());
       data.clearSelection();
       if (!map.selectMapMode(draw)) return;
-      drawing = new Drawing(p, image, data, before, area);
+      drawing = new Drawing(p, image, data, before, area, tags);
       refresh();
       MainApplication.getMainFrame().toFront();
       map.mapView.requestFocusInWindow();
@@ -149,7 +179,7 @@ final class AddPlaceAction {
         || pending.before().contains(way)
         || way.isClosed() != pending.area()
         || way.getNodes().stream().distinct().count() < (pending.area() ? 3 : 2)
-        || !supports(p, TaggingPresetType.forPrimitive(way))) {
+        || !supports(pending.tags(), TaggingPresetType.forPrimitive(way))) {
       Object[] options = {tr("Keep drawing"), tr("Cancel")};
       int choice =
           JOptionPane.showOptionDialog(
@@ -175,59 +205,61 @@ final class AddPlaceAction {
       }
     drawing = null;
     refresh();
-    review(p, pending.photo(), data, way, false);
+    reviewExisting(p, data, way, pending.tags());
   }
 
-  private void review(Place p, Photo image, DataSet data, OsmPrimitive target, boolean newPoint) {
+  private void reviewExisting(
+      Place p, DataSet data, OsmPrimitive target, Map<String, String> reviewed) {
     var original = Map.copyOf(target.getKeys());
-    var tags = new LinkedHashMap<>(p.presetTags());
+    var tags = new LinkedHashMap<>(reviewed);
     String references = target.get("ref:fotoshi");
-    tags.put(
-        "ref:fotoshi",
-        references == null || references.isBlank()
-            ? p.fid()
-            : Arrays.stream(references.split(";")).map(String::strip).anyMatch(p.fid()::equals)
-                ? references
-                : references + ";" + p.fid());
-    if (image != null && !target.hasKey("fotoshi")) tags.put("fotoshi", image.id());
-    JPanel rows = new JPanel(new GridLayout(0, 1));
-    Map<String, JCheckBox> choices = new LinkedHashMap<>();
+    if (tags.containsKey("ref:fotoshi") && references != null && !references.isBlank()) {
+      String reference = tags.get("ref:fotoshi");
+      tags.put(
+          "ref:fotoshi",
+          Arrays.stream(references.split(";")).map(String::strip).anyMatch(reference::equals)
+              ? references
+              : references + ";" + reference);
+    }
+    if (target.hasKey("fotoshi") && !Objects.equals(target.get("fotoshi"), tags.get("fotoshi"))) {
+      if (tags.containsKey("fotoshi")) {
+        var copy = new JTextField(tags.get("fotoshi"));
+        copy.setEditable(false);
+        JOptionPane.showMessageDialog(
+            button,
+            new Object[] {
+              tr(
+                  "This object already has a Fotoshi photo tag. Edit it manually in the Tags"
+                      + " panel."),
+              copy
+            });
+        return;
+      }
+    }
+    var conflicts = new ArrayList<String>();
     tags.forEach(
         (key, value) -> {
-          String old = original.get(key);
-          var box =
-              new JCheckBox(
-                  key
-                      + "="
-                      + value
-                      + (old == null || old.equals(value) ? "" : " (was " + old + ")"),
-                  old == null || old.equals(value) || key.equals("ref:fotoshi"));
-          box.putClientProperty("html.disable", true);
-          if (value.length() > 255) {
-            box.setSelected(false);
-            box.setEnabled(false);
-          }
-          rows.add(box);
-          choices.put(key, box);
+          if (original.containsKey(key) && !original.get(key).equals(value))
+            conflicts.add(key + "=" + original.get(key) + " → " + value);
         });
-    var scroll = new JScrollPane(rows);
-    scroll.setPreferredSize(new java.awt.Dimension(440, Math.min(260, 36 + tags.size() * 24)));
-    if (JOptionPane.showConfirmDialog(
-                button, scroll, tr("Review tags"), JOptionPane.OK_CANCEL_OPTION)
-            != JOptionPane.OK_OPTION
-        || place.get() != p
+    if (!conflicts.isEmpty()
+        && JOptionPane.showConfirmDialog(
+                button, conflicts.toArray(), tr("Replace OSM tag"), JOptionPane.OK_CANCEL_OPTION)
+            != JOptionPane.OK_OPTION) return;
+    if (!original.equals(target.getKeys())) return;
+    apply(p, data, target, false, tags);
+  }
+
+  private void apply(
+      Place p, DataSet data, OsmPrimitive target, boolean newPoint, Map<String, String> reviewed) {
+    if (place.get() != p
         || editData() != data
         || data.isLocked()
-        || !newPoint
-            && (target.getDataSet() != data
-                || !target.isUsable()
-                || !supports(p, TaggingPresetType.forPrimitive(target)))
-        || !original.equals(target.getKeys())
-        || alreadyLinked(p, data)) return;
-    tags.keySet()
-        .removeIf(
-            key ->
-                !choices.get(key).isSelected() || Objects.equals(original.get(key), tags.get(key)));
+        || alreadyLinked(p, data)
+        || !supports(reviewed, TaggingPresetType.forPrimitive(target))
+        || !newPoint && (target.getDataSet() != data || !target.isUsable())) return;
+    var tags = new LinkedHashMap<>(reviewed);
+    tags.entrySet().removeIf(entry -> Objects.equals(target.get(entry.getKey()), entry.getValue()));
     if (tags.isEmpty()) return;
     var change = new ChangePropertyCommand(data, List.of(target), tags);
     var command =
