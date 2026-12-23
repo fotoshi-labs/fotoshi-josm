@@ -10,6 +10,7 @@ cp dist/fotoshi_official.jar "$PROFILE/plugins/"
 cat > "$PROFILE/preferences.xml" <<'PREFS'
 <?xml version="1.0" encoding="UTF-8"?>
 <preferences xmlns='http://josm.openstreetmap.de/preferences-1.0' version='19678'>
+<tag key='fotoshi.opacity' value='1.0'/>
 <list key='plugins'><entry value='fotoshi_official'/></list>
 <tag key='pluginmanager.version' value='19678'/>
 <tag key='pluginmanager.time-based-update.policy' value='never'/>
@@ -34,8 +35,8 @@ java --add-exports=java.base/sun.security.action=ALL-UNNAMED \
   --add-exports=java.desktop/com.sun.imageio.plugins.jpeg=ALL-UNNAMED \
   --add-exports=java.desktop/com.sun.imageio.spi=ALL-UNNAMED \
   -Xmx512m -Djosm.home="$PWD/$PROFILE" \
-  -Dfotoshi.screenshots="${FOTOSHI_SCREENSHOTS:-docs/screenshots}" \
+  -Dfotoshi.screenshots="${FOTOSHI_SCREENSHOTS:-.cache/screenshots}" \
   -cp "$JOSM_JAR${CP_SEPARATOR}${PLUGIN_CLASSPATH}build/test-classes" \
   org.openstreetmap.josm.plugins.fotoshi_official.${FOTOSHI_GUI_MAIN:-GuiSmoke} \
   --offline=JOSM_WEBSITE,OSM_API,CACHE_UPDATES,CERTIFICATES \
-  --language=en --geometry=1420x880+10+10 .cache/zurich-places.osm
+  --language="${FOTOSHI_GUI_LANGUAGE:-en}" --geometry=1420x880+10+10 "${FOTOSHI_OSM_FIXTURE:-.cache/zurich-places.osm}"

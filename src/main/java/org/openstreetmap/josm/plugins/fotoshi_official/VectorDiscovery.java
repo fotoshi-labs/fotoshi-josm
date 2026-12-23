@@ -35,8 +35,7 @@ final class VectorDiscovery {
           return size() > 128;
         }
       };
-  static final String SHARED_TILEJSON =
-      HOST + "static-styles/editor-coverage/tilejson.json";
+  static final String SHARED_TILEJSON = HOST + "static-styles/editor-coverage/tilejson.json";
   private static final String DISCOVERY_PROPERTY = "fotoshi.explore.discovery";
   private static final String TILEJSON_PROPERTY = "fotoshi.explore.tilejson";
   private final String tileJson;
@@ -197,7 +196,8 @@ final class VectorDiscovery {
                 "",
                 0,
                 Place.Source.OSM,
-                List.of());
+                List.of(),
+                Map.of());
       places.putIfAbsent(place.fid(), place);
       var path = paths.computeIfAbsent(place.fid(), ignored -> new Path2D.Double());
       for (List<LatLon> points : segments) {
@@ -327,7 +327,8 @@ final class VectorDiscovery {
             Objects.toString(primitive.get("category"), ""),
             marker ? 1 : 0,
             source,
-            List.of()),
+            List.of(),
+            Map.of()),
         marker);
   }
 

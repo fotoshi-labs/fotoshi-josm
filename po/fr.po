@@ -1,0 +1,1051 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+msgid ""
+msgstr ""
+"Project-Id-Version: fotoshi 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/fotoshi-labs/fotoshi-josm/issues\n"
+"POT-Creation-Date: 2026-11-20 20:29+0100\n"
+"PO-Revision-Date: 2026-11-12 13:30+0100\n"
+"Last-Translator: Fotoshi\n"
+"Language-Team: Fotoshi\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/FullPhotoView.java:32
+#, java-format
+msgid "1:1 pixels"
+msgstr "Pixels 1:1"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:401
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:407
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/SuggestedTagsReview.java:180
+#, java-format
+msgid "Add"
+msgstr "Ajouter"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/SuggestedTagsReview.java:219
+#, java-format
+msgid "Add this place to OSM first"
+msgstr "Ajoutez d’abord ce lieu à OSM"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:99
+#, java-format
+msgid "Add to list"
+msgstr "Ajouter à la liste"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingEdits.java:73
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingEdits.java:269
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingEdits.java:291
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:245
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:279
+#, java-format
+msgid "Add to map"
+msgstr "Ajouter à la carte"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:24
+#, java-format
+msgid "Add to map…"
+msgstr "Ajouter à la carte…"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:407
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/SuggestedTagsReview.java:180
+#, java-format
+msgid "Added"
+msgstr "Ajouté"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:482
+#, java-format
+msgid "Address (reference only): {0}"
+msgstr "Adresse (référence uniquement) : {0}"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/OcrTextPanel.java:250
+#, java-format
+msgid ""
+"Ambiguous hours. Specify AM/PM on both times, or use 24-hour times with "
+"minutes. Text unchanged."
+msgstr ""
+"Horaires ambigus. Précisez AM/PM pour les deux heures ou utilisez le format "
+"24 heures avec les minutes. Texte inchangé."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingEdits.java:240
+#, java-format
+msgid "An OSM tag would exceed 255 characters."
+msgstr "Une étiquette OSM dépasserait 255 caractères."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:99
+#, java-format
+msgid "Cancel"
+msgstr "Annuler"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/OcrTextPanel.java:259
+#, java-format
+msgid ""
+"Cannot safely format this text. Use explicit weekdays and time ranges. "
+"Holiday, seasonal and other conditions need manual review. Text unchanged."
+msgstr ""
+"Formatage non fiable. Utilisez des jours et plages horaires explicites. Les "
+"jours fériés et conditions saisonnières ou autres nécessitent une "
+"vérification manuelle. Texte inchangé."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/Photo.java:142
+#, java-format
+msgid "Capture date unknown"
+msgstr "Date de prise de vue inconnue"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:231
+#, java-format
+msgid "Centre on this photo''s recorded location; positional accuracy varies"
+msgstr ""
+"Centrer sur la position enregistrée de cette photo ; la précision varie"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/FullPhotoView.java:41
+#, java-format
+msgid "Close (Esc)"
+msgstr "Fermer (Échap)"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:98
+#, java-format
+msgid "Collapse or expand the place source legend"
+msgstr "Réduire ou développer la légende des sources des lieux"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:395
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/SuggestedTagsReview.java:164
+#, java-format
+msgid "Copied"
+msgstr "Copié"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:386
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:488
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/SuggestedTagsReview.java:153
+#, java-format
+msgid "Copy"
+msgstr "Copier"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:197
+#, java-format
+msgid "Create a new point at the place"
+msgstr "Créer un point à cet endroit"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/Photo.java:156
+#, java-format
+msgid "Creator unknown"
+msgstr "Auteur inconnu"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/TagReviewTable.java:21
+#, java-format
+msgid "Current"
+msgstr "Actuel"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:410
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:412
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/SuggestedTagsReview.java:137
+#, java-format
+msgid "Current: {0}"
+msgstr "Actuel : {0}"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:26
+#, java-format
+msgid "Dock viewer"
+msgstr "Ancrer la visionneuse"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:629
+#, java-format
+msgid ""
+"Drag a rectangle around the text on the photo, then choose Extract text."
+msgstr ""
+"Tracez un rectangle autour du texte de la photo, puis choisissez Extraire le "
+"texte."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:260
+#, java-format
+msgid ""
+"Drag a rectangle on the photo, then extract its text. Review the result "
+"before copying; no tags are changed."
+msgstr ""
+"Tracez un rectangle sur la photo, puis extrayez le texte. Vérifiez le "
+"résultat avant de le copier ; aucun attribut ne sera modifié."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/TagReviewTable.java:75
+#, java-format
+msgid "Duplicate tag key: {0}"
+msgstr "Clé d’attribut en double : {0}"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:25
+#, java-format
+msgid "Enlarge photo"
+msgstr "Agrandir la photo"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:104
+#, java-format
+msgid "Existing reference tag"
+msgstr "Référence existante"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:37
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:623
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:647
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:655
+#, java-format
+msgid "Extract text"
+msgstr "Extraire le texte"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/OcrTextPanel.java:65
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:671
+#, java-format
+msgid "Extracted text"
+msgstr "Texte extrait"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:637
+#, java-format
+msgid "Extracting…"
+msgstr "Extraction…"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoCanvas.java:32
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoCanvas.java:33
+#, java-format
+msgid "Fit photo"
+msgstr "Ajuster la photo"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:229
+#, java-format
+msgid "Fit the loaded OSM line or polygon; otherwise centre on the place"
+msgstr "Cadrer la ligne ou le polygone OSM chargé ; sinon, centrer sur le lieu"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/OcrTextPanel.java:16
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/SuggestedTagsReview.java:169
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/SuggestedTagsReview.java:248
+#, java-format
+msgid "Format Opening Hours"
+msgstr "Formater les horaires"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/OcrTextPanel.java:94
+#, java-format
+msgid ""
+"Format selected text, or all text when nothing is selected; no OSM tags are "
+"changed"
+msgstr ""
+"Formater la sélection ou tout le texte sans sélection ; aucun attribut OSM "
+"n’est modifié"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/OcrTextPanel.java:68
+#, java-format
+msgid ""
+"Formats all text. Select just the opening-hours text to format only that "
+"part."
+msgstr ""
+"Formate tout le texte. Sélectionnez uniquement les horaires pour ne formater "
+"que cette partie."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/OcrTextPanel.java:187
+#, java-format
+msgid "Formatted hours. Check against the photo before using them."
+msgstr "Horaires formatés. Vérifiez-les sur la photo avant de les utiliser."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/OcrTextPanel.java:164
+#, java-format
+msgid "Formatting hours…"
+msgstr "Formatage des horaires…"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:72
+#, java-format
+msgid "Fotoshi"
+msgstr "Fotoshi"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:172
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/FotoshiPlugin.java:48
+#, java-format
+msgid "Fotoshi Coverage"
+msgstr "Couverture Fotoshi"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/Place.java:126
+msgid "Fotoshi contributors"
+msgstr "Contributeurs Fotoshi"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:574
+#, java-format
+msgid ""
+"Fotoshi photographed places. Use native layer visibility and opacity "
+"controls."
+msgstr ""
+"Lieux photographiés sur Fotoshi. Utilisez les commandes de visibilité et "
+"d’opacité des couches de JOSM."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:28
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/SuggestedTagsReview.java:233
+#, java-format
+msgid "Fotoshi suggestions"
+msgstr "Suggestions Fotoshi"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/FullPhotoView.java:22
+#, java-format
+msgid "Fotoshi · Full-screen photo"
+msgstr "Fotoshi · Photo en plein écran"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:140
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/ViewerDock.java:24
+#, java-format
+msgid "Fotoshi · Photos"
+msgstr "Fotoshi · Photos"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:332
+#, java-format
+msgid "Full Overture attributes are not available from this API yet."
+msgstr ""
+"Les attributs Overture complets ne sont pas encore disponibles via cette API."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/OcrTextPanel.java:252
+#, java-format
+msgid "Invalid hours. Check the times against the photo. Text unchanged."
+msgstr ""
+"Horaires non valides. Vérifiez les heures sur la photo. Texte inchangé."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/TagReviewTable.java:21
+#, java-format
+msgid "Key"
+msgstr "Clé"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/Photo.java:159
+#, java-format
+msgid "Licence unspecified"
+msgstr "Licence non précisée"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:154
+#, java-format
+msgid "Link this photo to OSM {0}"
+msgstr "Lier cette photo à OSM {0}"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:160
+#, java-format
+msgid "Link this place to OSM {0}"
+msgstr "Lier ce lieu à OSM {0}"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingEdits.java:207
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:153
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:159
+#, java-format
+msgid "Load the linked OSM object into an editable data layer first."
+msgstr "Chargez d’abord l’objet OSM lié dans un calque de données modifiable."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:159
+#, java-format
+msgid ""
+"Loaded photos: pale orange. Selected: green. Arrows show recorded camera "
+"direction."
+msgstr ""
+"Photos chargées : orange pâle. Sélectionnée : vert. Les flèches indiquent la "
+"direction enregistrée de l’appareil."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:305
+#, java-format
+msgid "Loading photographed places…"
+msgstr "Chargement des lieux photographiés…"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:574
+#, java-format
+msgid "Loading public photo rendition…"
+msgstr "Chargement de la version publique de la photo…"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:376
+#, java-format
+msgid "Loading this place''s photos…"
+msgstr "Chargement des photos de ce lieu…"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:119
+#, java-format
+msgid "Many photo references"
+msgstr "Nombreuses références photo"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:314
+#, java-format
+msgid "Map data: {0}"
+msgstr "Données cartographiques : {0}"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:246
+#, java-format
+msgid "Move photos into JOSM’s side panel. Use its title bar to detach again."
+msgstr ""
+"Déplacer les photos dans le panneau latéral de JOSM. Utilisez sa barre de "
+"titre pour le détacher."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:527
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:528
+#, java-format
+msgid "Next thumbnails"
+msgstr "Miniatures suivantes"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:394
+#, java-format
+msgid "No available public photos for this place"
+msgstr "Aucune photo publique disponible pour ce lieu"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:169
+#, java-format
+msgid "No photo-backed Fotoshi suggestions available for this gallery page"
+msgstr "Aucune suggestion Fotoshi appuyée par des photos sur cette page de la galerie"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/Place.java:142
+#, java-format
+msgid "OSM {0}"
+msgstr "OSM {0}"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:39
+#, java-format
+msgid "Open on Fotoshi"
+msgstr "Ouvrir sur Fotoshi"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:290
+#, java-format
+msgid "Open the selected photo on Fotoshi"
+msgstr "Ouvrir la photo sélectionnée sur Fotoshi"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:268
+#, java-format
+msgid "Open the selected photo or place with its report dialog on Fotoshi"
+msgstr ""
+"Ouvrir la photo ou le lieu sélectionné avec le formulaire de signalement sur "
+"Fotoshi"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/Place.java:124
+msgid "OpenStreetMap"
+msgstr "OpenStreetMap"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/OcrTextPanel.java:64
+#, java-format
+msgid "Opening-hours formatting status"
+msgstr "État du formatage des horaires"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/Place.java:125
+msgid "Overture Maps"
+msgstr "Overture Maps"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:506
+#, java-format
+msgid "Overture attributes"
+msgstr "Attributs Overture"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:27
+#, java-format
+msgid "Overture tags"
+msgstr "Attributs Overture"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:99
+#, java-format
+msgid "Overwrite"
+msgstr "Remplacer"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/Photo.java:105
+#, java-format
+msgid "Photo by {0} - {1}"
+msgstr "Photo de {0} - {1}"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:155
+#, java-format
+msgid "Photo positions"
+msgstr "Positions des photos"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:471
+#, java-format
+msgid "Photo {0}"
+msgstr "Photo {0}"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:549
+#, java-format
+msgid "Photo {0} of {2}"
+msgid_plural "Photos {0}–{1} of {2}"
+msgstr[0] "Photo {0} sur {2}"
+msgstr[1] "Photos {0}–{1} sur {2}"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:29
+#, java-format
+msgid "Photographed objects"
+msgstr "Objets photographiés"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/Place.java:226
+#, java-format
+msgid "Photographed place"
+msgstr "Lieu photographié"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:97
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:103
+#, java-format
+msgid "Photographed places"
+msgstr "Lieux photographiés"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:558
+#, java-format
+msgid ""
+"Photographed places · OpenStreetMap / Fotoshi contributors / Overture Maps"
+msgstr ""
+"Lieux photographiés · OpenStreetMap / Contributeurs Fotoshi / Overture Maps"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:302
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:338
+#, java-format
+msgid "Places ready · select a photographed place"
+msgstr "Lieux chargés · sélectionnez un lieu photographié"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/SuggestedTagsReview.java:71
+#, java-format
+msgid ""
+"Possible tags from Fotoshi. Check the photo evidence before adding. "
+"Addresses are copy-only; opening hours can be copied or formatted."
+msgstr "Attributs possibles de Fotoshi. Vérifiez les photos avant l’ajout. Les adresses peuvent uniquement être copiées ; les horaires peuvent être copiés ou formatés."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/SuggestedTagsReview.java:75
+#, java-format
+msgid "Preview fixture — not live API suggestions"
+msgstr "Exemple de prévisualisation — suggestions non issues de l’API en direct"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:449
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:450
+#, java-format
+msgid "Previous thumbnails"
+msgstr "Miniatures précédentes"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:602
+#, java-format
+msgid "Public image unavailable. Use Reload to try again."
+msgstr "Image publique indisponible. Utilisez Recharger pour réessayer."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/SuggestedTagsReview.java:175
+#, java-format
+msgid "Reference only"
+msgstr "Référence uniquement"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:347
+#, java-format
+msgid "Reference only. Add this place to OSM to apply attributes."
+msgstr ""
+"Référence uniquement. Ajoutez ce lieu à OSM pour appliquer les attributs."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:72
+#, java-format
+msgid "Reload"
+msgstr "Recharger"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:197
+#, java-format
+msgid "Reload this place''s photo data after a loading failure"
+msgstr "Recharger les données photo de ce lieu après un échec de chargement"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/OcrTextPanel.java:254
+#, java-format
+msgid ""
+"Repeated or overlapping day/time rules need manual review. Text unchanged."
+msgstr ""
+"Les règles de jours ou horaires répétés ou superposés nécessitent une "
+"vérification manuelle. Texte inchangé."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:268
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:457
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/SuggestedTagsReview.java:204
+#, java-format
+msgid "Replace OSM tag"
+msgstr "Remplacer l’étiquette OSM"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:455
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/SuggestedTagsReview.java:203
+#, java-format
+msgid "Replace {0}={1} with {2}?"
+msgstr "Remplacer {0}={1} par {2} ?"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:407
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/SuggestedTagsReview.java:180
+#, java-format
+msgid "Replace…"
+msgstr "Remplacer…"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:274
+#, java-format
+msgid "Report photo…"
+msgstr "Signaler la photo…"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:281
+#, java-format
+msgid "Report place…"
+msgstr "Signaler le lieu…"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:38
+#, java-format
+msgid "Report…"
+msgstr "Signaler…"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/OcrTextPanel.java:95
+#, java-format
+msgid "Restore the text and selection before formatting"
+msgstr "Rétablir le texte et la sélection avant le formatage"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:581
+#, java-format
+msgid "Retry coverage"
+msgstr "Réessayer de charger la couverture"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:234
+#, java-format
+msgid "Review checked tags. Fotoshi photo suggestions start unchecked."
+msgstr "Vérifiez les attributs cochés. Les suggestions photo Fotoshi sont décochées au départ."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:170
+#, java-format
+msgid "Review photo-backed suggestions; no tags are applied automatically"
+msgstr "Vérifiez les suggestions appuyées par des photos ; aucun attribut n’est appliqué automatiquement"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:349
+#, java-format
+msgid ""
+"Review suggestions for OSM {0}. Existing values are shown before replacement."
+msgstr ""
+"Vérifiez les suggestions pour OSM {0}. Les valeurs existantes sont affichées "
+"avant remplacement."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/OcrTextPanel.java:139
+#, java-format
+msgid "Review the extracted text before copying."
+msgstr "Vérifiez le texte extrait avant de le copier."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/TagReviewTable.java:67
+#, java-format
+msgid "Review the tags before adding."
+msgstr "Vérifiez les attributs avant l’ajout."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoCanvas.java:26
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:31
+#, java-format
+msgid "Select a photographed object on the map"
+msgstr "Sélectionnez un objet photographié sur la carte"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/OcrTextPanel.java:256
+#, java-format
+msgid ""
+"Select a smaller schedule (at most 4,096 characters and 20 rules). Text "
+"unchanged."
+msgstr ""
+"Sélectionnez des horaires plus courts (4 096 caractères et 20 règles au "
+"maximum). Texte inchangé."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingEdits.java:264
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingEdits.java:287
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/TagReviewTable.java:77
+#, java-format
+msgid "Select at least one tag."
+msgstr "Sélectionnez au moins un attribut."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/FotoshiPlugin.java:50
+#, java-format
+msgid "Show photographed-object coverage"
+msgstr "Afficher la couverture des objets photographiés"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:208
+#, java-format
+msgid "Simplify map"
+msgstr "Simplifier la carte"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:208
+#, java-format
+msgid "Simplify map ({0})"
+msgstr "Simplifier la carte ({0})"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:339
+#, java-format
+msgid "Some place tiles unavailable · Retry to try again"
+msgstr "Certaines tuiles de lieux sont indisponibles · réessayez"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/OcrTextPanel.java:138
+#, java-format
+msgid "Some text was unreadable. Review before copying."
+msgstr "Une partie du texte était illisible. Vérifiez avant de copier."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingEdits.java:249
+#, java-format
+msgid ""
+"Tag keys and values must be non-empty and contain no control characters."
+msgstr ""
+"Les clés et les valeurs doivent être non vides et sans caractères de "
+"contrôle."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:659
+#, java-format
+msgid "Text extraction failed: {0}. Try again when ready."
+msgstr ""
+"Échec de l’extraction du texte : {0}. Réessayez quand vous le souhaitez."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:256
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:272
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:444
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:463
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/SuggestedTagsReview.java:198
+#, java-format
+msgid "The OSM object changed. Reopen this dialog to review it."
+msgstr "L’objet OSM a changé. Rouvrez cette fenêtre pour le vérifier."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingEdits.java:221
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingEdits.java:282
+#, java-format
+msgid "The OSM object is no longer editable."
+msgstr "L’objet OSM n’est plus modifiable."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingEdits.java:210
+#, java-format
+msgid "The OSM reference changed. Review it again before editing."
+msgstr "La référence OSM a changé. Vérifiez-la à nouveau avant de modifier."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:425
+#, java-format
+msgid "The selected photo was not found in these gallery pages."
+msgstr ""
+"La photo sélectionnée n’a pas été trouvée dans ces pages de la galerie."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:128
+#, java-format
+msgid "The selection changed. Review the reference again."
+msgstr "La sélection a changé. Vérifiez à nouveau la référence."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:91
+#, java-format
+msgid ""
+"This OSM object already has {0}={1}.\n"
+"New reference: {0}={2}"
+msgstr ""
+"Cet objet OSM possède déjà {0}={1}.\n"
+"Nouvelle référence : {0}={2}"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingEdits.java:255
+#, java-format
+msgid "This place already has an OSM object, or the layer is not editable."
+msgstr "Ce lieu a déjà un objet OSM ou le calque n’est pas modifiable."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:430
+#, java-format
+msgid "This place''s photos are unavailable. Use Reload when ready."
+msgstr ""
+"Les photos de ce lieu sont indisponibles. Utilisez Recharger quand vous le "
+"souhaitez."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingEdits.java:260
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:207
+#, java-format
+msgid ""
+"This preset needs a line or area. Draw and select that object, then add the "
+"place to it."
+msgstr ""
+"Ce préréglage nécessite une ligne ou une surface. Dessinez et sélectionnez "
+"cet objet, puis ajoutez-y le lieu."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:117
+#, java-format
+msgid ""
+"This will give the object {0} photo references (more than 5). Keep adding?"
+msgstr "L’objet aura {0} références photo (plus de 5). Continuer à ajouter ?"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:211
+#, java-format
+msgid ""
+"Toggle JOSM Wireframe View: hide styled fills and map icons; keep Fotoshi "
+"coverage visible"
+msgstr ""
+"Activer ou désactiver le mode filaire de JOSM : masquer les remplissages et "
+"les icônes de la carte ; garder la couverture Fotoshi visible"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/FullPhotoView.java:33
+#, java-format
+msgid "Toggle fit-to-screen and actual pixels of the loaded photo"
+msgstr ""
+"Alterner entre l’ajustement à l’écran et les pixels réels de la photo chargée"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/OcrTextPanel.java:17
+#, java-format
+msgid "Undo"
+msgstr "Annuler"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/Place.java:127
+msgid "Unspecified"
+msgstr "Non précisé"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/TagReviewTable.java:21
+#, java-format
+msgid "Use"
+msgstr "Utiliser"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/SuggestedTagsReview.java:190
+#, java-format
+msgid "Use Copy or the opening-hours formatter for this value."
+msgstr "Utilisez Copier ou le formateur d’horaires pour cette valeur."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:467
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/SuggestedTagsReview.java:212
+#, java-format
+msgid "Use JOSM Undo to reverse an edit."
+msgstr "Utilisez Annuler dans JOSM pour revenir sur une modification."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/MappingPanel.java:220
+#, java-format
+msgid "Use existing {0}: {1}"
+msgstr "Utiliser l’objet existant {0} : {1}"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/TagReviewTable.java:21
+#, java-format
+msgid "Value"
+msgstr "Valeur"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/ViewerDock.java:24
+#, java-format
+msgid "View Fotoshi photos"
+msgstr "Voir les photos Fotoshi"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/SuggestedTagsReview.java:146
+#, java-format
+msgid "View photo"
+msgstr "Voir la photo"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:192
+#, java-format
+msgid ""
+"View this photo full-screen; double-click the photo to open, Esc to return"
+msgstr ""
+"Voir cette photo en plein écran ; double-cliquez sur la photo pour ouvrir, "
+"Échap pour revenir"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoCanvas.java:78
+#, java-format
+msgid "Wheel: zoom; Shift-drag or right-drag: pan; drag: select text crop"
+msgstr ""
+"Molette : zoom ; Maj-glisser ou glisser avec le bouton droit : déplacer ; "
+"glisser : sélectionner le texte à extraire"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoCanvas.java:61
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoCanvas.java:63
+#, java-format
+msgid "Zoom in on photo"
+msgstr "Agrandir la photo"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/CoverageLayer.java:289
+#, java-format
+msgid "Zoom in to load photographed objects (maximum 12 tiles)."
+msgstr "Zoomez pour charger les objets photographiés (12 tuiles maximum)."
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoCanvas.java:62
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoCanvas.java:64
+#, java-format
+msgid "Zoom out of photo"
+msgstr "Réduire la photo"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:35
+#, java-format
+msgid "Zoom to photo"
+msgstr "Zoom sur la photo"
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java:34
+#, java-format
+msgid "Zoom to place"
+msgstr "Zoom sur le lieu"
+
+#, java-format
+#~ msgid "Overture attributes…"
+#~ msgstr "Attributs Overture…"
+
+#, java-format
+#~ msgid "Review the tags and check nearby objects before adding."
+#~ msgstr "Vérifiez les étiquettes et les objets proches avant d’ajouter."
+
+#, java-format
+#~ msgid "keeps existing: {0}"
+#~ msgstr "conserve la valeur existante : {0}"
+
+#, java-format
+#~ msgid "Captured: {0}"
+#~ msgstr "Prise le : {0}"
+
+#, java-format
+#~ msgid "Link photo to OSM"
+#~ msgstr "Lier la photo à OSM"
+
+#, java-format
+#~ msgid "Link place to OSM"
+#~ msgstr "Lier le lieu à OSM"
+
+#, java-format
+#~ msgid "Photo linked to OSM"
+#~ msgstr "Photo liée à OSM"
+
+#, java-format
+#~ msgid "Place linked to OSM"
+#~ msgstr "Lieu lié à OSM"
+
+#, java-format
+#~ msgid "Add photo tag"
+#~ msgstr "Ajouter la référence photo"
+
+#, java-format
+#~ msgid "Add place tag"
+#~ msgstr "Ajouter la référence du lieu"
+
+#, java-format
+#~ msgid "{0} · Photo {1} of {2}"
+#~ msgstr "{0} · Photo {1} sur {2}"
+
+msgid "Actions"
+msgstr "Actions"
+
+msgid "Details"
+msgstr "Détails"
+
+msgid "Suggested value"
+msgstr "Valeur proposée"
+
+msgid "Current value"
+msgstr "Valeur actuelle"
+
+msgid "Not set"
+msgstr "Non défini"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "This object already has a Fotoshi photo tag. Please manually choose whether to overwrite or expand it in the JOSM Tags panel."
+msgstr "Cet objet possède déjà une étiquette de photo Fotoshi. Choisissez manuellement de la remplacer ou de la compléter dans le panneau des attributs de JOSM."
+
+#, java-format
+msgid "Photo {0} of {1}"
+msgstr "Photo {0} sur {1}"
+
+msgid "Open on Fotoshi web"
+msgstr "Ouvrir sur le site Fotoshi"
+
+msgid "Accessibility"
+msgstr "Accessibilité"
+
+msgid "All photos"
+msgstr "Toutes les photos"
+
+msgid "Construction"
+msgstr "Travaux"
+
+msgid "Could not load the complete gallery. Photo filters were not changed."
+msgstr "Impossible de charger la galerie complète. Les filtres photo n’ont pas été modifiés."
+
+msgid "Entrance"
+msgstr "Entrée"
+
+msgid "Filter photos"
+msgstr "Filtrer les photos"
+
+msgid "Food"
+msgstr "Nourriture"
+
+msgid "Indoor"
+msgstr "Intérieur"
+
+msgid "Information"
+msgstr "Informations"
+
+msgid "Loading all photos for filtering…"
+msgstr "Chargement de toutes les photos pour le filtrage…"
+
+msgid "Menu"
+msgstr "Carte"
+
+msgid "No photos match these filters"
+msgstr "Aucune photo ne correspond à ces filtres"
+
+msgid "Outdoor"
+msgstr "Extérieur"
+
+msgid "Photo filters unavailable from this API"
+msgstr "Les filtres photo ne sont pas disponibles avec cette API"
+
+msgid "Photo types"
+msgstr "Types de photo"
+
+msgid "Unclassified"
+msgstr "Non classées"
+
+msgid "Source: {0}"
+msgstr "Source : {0}"
+
+msgid "Overture"
+msgstr "Overture"
+
+msgid "In OpenStreetMap"
+msgstr "Dans OpenStreetMap"
+
+msgid "No OSM link"
+msgstr "Sans lien avec OSM"
+
+msgid "About photographed places"
+msgstr "À propos des lieux photographiés"
+
+msgid "Fotoshi has linked the photos to an OpenStreetMap object."
+msgstr "Fotoshi a associé les photos à un objet OpenStreetMap."
+
+msgid "These places often do not exist in OpenStreetMap yet. Some are already mapped, but the photos are not connected."
+msgstr "Ces lieux sont souvent absents d’OpenStreetMap. Certains sont déjà cartographiés, mais les photos ne leur sont pas associées."
+
+msgid "1. Check the map"
+msgstr "1. Vérifier la carte"
+
+msgid "Download nearby OSM data and check for a matching object."
+msgstr "Téléchargez les données OSM des environs et cherchez un objet correspondant."
+
+msgid "2. Add or link the place"
+msgstr "2. Ajouter ou associer le lieu"
+
+msgid "Click Add place to OSM… and use the dropdown to create a new object or link the place to an existing one. Review the tags before confirming."
+msgstr "Cliquez sur Ajouter le lieu à OSM… puis utilisez le menu déroulant pour créer un objet ou associer le lieu à un objet existant. Vérifiez les attributs avant de confirmer."
+
+msgid "3. Review your edits"
+msgstr "3. Vérifier les modifications"
+
+msgid "Your edits stay in JOSM until you upload them."
+msgstr "Vos modifications restent dans JOSM jusqu’à leur envoi."
+
+msgid "Add place to OSM…"
+msgstr "Ajouter le lieu à OSM…"
+
+msgid "Added in JOSM"
+msgstr "Ajouté dans JOSM"
+
+#, java-format
+msgid "Use selected object: {0} — {1}"
+msgstr "Utiliser l’objet sélectionné : {0} — {1}"
+
+msgid "Unnamed object"
+msgstr "Objet sans nom"
+
+msgid "Mark reviewed & next"
+msgstr "Marquer comme vérifié et avancer"
+
+msgid "Draw a box around the text."
+msgstr "Tracez un cadre autour du texte."
+
+msgid "Wheel: zoom; Shift-drag or right-drag: pan"
+msgstr "Molette : zoom ; Maj ou bouton droit et glisser : déplacer"
+
+msgid "Done"
+msgstr "Terminer"
+
+msgid "Redo"
+msgstr "Recommencer"
+
+msgid "Review area too large. Use a smaller OSM layer."
+msgstr "Zone de vérification trop grande. Utilisez un calque OSM plus petit."
+
+#, java-format
+msgid "Scanning… {0} checked"
+msgstr "Analyse… {0} contrôlés"
+
+#, java-format
+msgid "Scan incomplete. {0} pending"
+msgstr "Analyse incomplète. {0} en attente"
+
+msgid "Add tag"
+msgstr "Ajouter un attribut"
+
+msgid "Keep the existing survey date."
+msgstr "Conserver la date de relevé existante."
+
+msgid "Load more detail"
+msgstr "Charger plus de détails"
+
+msgid "More detail unavailable. The current photo is still displayed."
+msgstr "Détails supplémentaires indisponibles. La photo actuelle reste affichée."

@@ -19,6 +19,16 @@ final class Network {
 
   private Network() {}
 
+  static final class HttpFailure extends IOException {
+    private static final long serialVersionUID = 1L;
+    final int status;
+
+    HttpFailure(int status, String message) {
+      super(message);
+      this.status = status;
+    }
+  }
+
   static byte[] get(String url, String key, int maxBytes) throws IOException {
     return request(url, key, maxBytes, null);
   }
@@ -72,7 +82,8 @@ final class Network {
       int status = connection.getResponseCode();
       if (status != 200) {
         String retry = connection.getHeaderField("Retry-After");
-        throw new IOException(
+        throw new HttpFailure(
+            status,
             "HTTP "
                 + status
                 + (retry != null && retry.matches("[0-9]{1,6}")

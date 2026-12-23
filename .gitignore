@@ -2,3 +2,14 @@
 build/
 dist/
 *.log
+.env
+.env.*
+!.env.example
+.idea/
+.vscode/
+*.iml
+*.jks
+*.keystore
+
+# Local notes and development evidence must never be exported.
+.dev-private

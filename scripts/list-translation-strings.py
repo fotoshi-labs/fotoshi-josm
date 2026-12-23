@@ -27,8 +27,8 @@ def cell(value):
 lines = [
     "# English interface strings", "",
     "Generated from [po/fotoshi.pot](../po/fotoshi.pot). Edit English copy in Java source, then run `./scripts/extract-translations.sh`; do not edit this list by hand.", "",
-    f"{len(messages)} messages. English is the source language; no translated plugin catalogues ship yet. This list prepares translation without enabling another UI language.", "",
-    "Preserve `{0}`, `{1}`, etc., plural variants, and doubled apostrophes (`''`, required by MessageFormat). Keep brands and licence codes unchanged. See [localization](LOCALIZATION.md) for the later PO review/compilation workflow.", "",
+    f"{len(messages)} messages. English is the source language. Plugin catalogues ship for Brazilian Portuguese, Spanish, French, German, Italian, Korean and Japanese.", "",
+    "Preserve `{0}`, `{1}`, etc., plural variants, and doubled apostrophes (`''`, required by MessageFormat). Keep brands and licence codes unchanged. See [localization](LOCALIZATION.md) for the PO review/compilation workflow.", "",
     "| English source | Plural form |", "| --- | --- |",
 ]
 lines.extend(f"| {cell(message['msgid'])} | {cell(message['msgid_plural'])} |" for message in messages)

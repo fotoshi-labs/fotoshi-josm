@@ -21,7 +21,10 @@ record Place(
     int photoCount,
     Source source,
     List<Photo> photos,
-    Map<String, String> presetTags) {
+    Map<String, String> tags,
+    OvertureData overture,
+    Map<String, String> definingTags,
+    FotoshiSuggestions suggestions) {
   Place(
       String fid,
       LatLon location,
@@ -31,16 +34,96 @@ record Place(
       String category,
       int photoCount,
       Source source,
-      List<Photo> photos) {
-    this(fid, location, osmId, overtureId, name, category, photoCount, source, photos, Map.of());
+      List<Photo> photos,
+      Map<String, String> tags,
+      OvertureData overture,
+      Map<String, String> definingTags) {
+    this(
+        fid,
+        location,
+        osmId,
+        overtureId,
+        name,
+        category,
+        photoCount,
+        source,
+        photos,
+        tags,
+        overture,
+        definingTags,
+        FotoshiSuggestions.empty());
+  }
+
+  Place(
+      String fid,
+      LatLon location,
+      String osmId,
+      String overtureId,
+      String name,
+      String category,
+      int photoCount,
+      Source source,
+      List<Photo> photos,
+      Map<String, String> tags,
+      OvertureData overture) {
+    this(
+        fid,
+        location,
+        osmId,
+        overtureId,
+        name,
+        category,
+        photoCount,
+        source,
+        photos,
+        tags,
+        overture,
+        tags);
+  }
+
+  Place(
+      String fid,
+      LatLon location,
+      String osmId,
+      String overtureId,
+      String name,
+      String category,
+      int photoCount,
+      Source source,
+      List<Photo> photos,
+      Map<String, String> tags) {
+    this(
+        fid,
+        location,
+        osmId,
+        overtureId,
+        name,
+        category,
+        photoCount,
+        source,
+        photos,
+        tags,
+        OvertureData.empty());
+  }
+
+  String presetLabel() {
+    return category
+        + (definingTags.isEmpty()
+            ? ""
+            : "  "
+                + new TreeMap<>(definingTags)
+                    .entrySet().stream()
+                        .filter(e -> !e.getKey().equals("name"))
+                        .map(e -> e.getKey() + "=" + e.getValue())
+                        .collect(java.util.stream.Collectors.joining("  ")));
   }
 
   static final String BASE = "https://osm.fotoshi.com/api/fotoshi/josm";
 
   enum Source {
-    OSM(marktr("OpenStreetMap"), new Color(0xFFD400)),
+    OSM(marktr("OpenStreetMap"), new Color(0xFF7900)),
     OVERTURE(marktr("Overture Maps"), new Color(0x3A7AFB)),
-    FOTOSHI(marktr("Fotoshi contributors"), new Color(0xF24E1E)),
+    FOTOSHI(marktr("Fotoshi contributors"), new Color(0xFF7900)),
     UNKNOWN(marktr("Unspecified"), new Color(0x888888));
     final String label;
     final Color color;
@@ -140,28 +223,34 @@ record Place(
         location,
         osmId,
         overture,
-        Photo.text(p, "name", category.isBlank() ? tr("Photographed place") : category),
+        Photo.text(p, "name", ""),
         category,
         Math.max(0, count),
         source,
         List.copyOf(photos),
-        presetTags(primary));
+        osmId.isBlank() ? presetTags(tags) : Map.of(),
+        OvertureData.parse(p, overture),
+        !osmId.isBlank() || primary == null
+            ? Map.of()
+            : primary.entrySet().stream()
+                .filter(e -> e.getValue() instanceof JsonString)
+                .collect(
+                    java.util.stream.Collectors.toUnmodifiableMap(
+                        Map.Entry::getKey, e -> ((JsonString) e.getValue()).getString())),
+        FotoshiSuggestions.parse(p, photos));
   }
 
-  private static Map<String, String> presetTags(JsonObject primary) {
-    if (primary == null) return Map.of();
+  private static Map<String, String> presetTags(JsonObject tags) {
     Map<String, String> result = new TreeMap<>();
-    primary.forEach(
-        (key, value) -> {
-          if (value instanceof JsonString string
-              && key.matches("[a-z0-9_:]{1,255}")
-              && !Set.of("fotoshi", "ref:fotoshi").contains(key)
-              && string.getString().length() <= 255
-              && !string.getString().isBlank()
-              && string.getString().chars().noneMatch(Character::isISOControl))
-            result.put(key, string.getString());
-        });
-    return Collections.unmodifiableMap(result);
+    if (tags != null)
+      for (String group : List.of("secondary", "primary")) {
+        if (tags.get(group) instanceof JsonObject values)
+          values.forEach(
+              (key, value) -> {
+                if (value instanceof JsonString text) result.put(key, text.getString());
+              });
+      }
+    return Map.copyOf(result);
   }
 
   private static void addPhoto(List<Photo> photos, JsonObject image) {
