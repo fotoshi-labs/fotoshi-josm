@@ -11,6 +11,7 @@ import java.util.concurrent.*;
 import javax.imageio.*;
 import javax.imageio.stream.ImageInputStream;
 import javax.swing.*;
+import org.openstreetmap.josm.data.osm.OsmPrimitive;
 import org.openstreetmap.josm.gui.MainApplication;
 import org.openstreetmap.josm.tools.ImageProvider;
 
@@ -19,6 +20,12 @@ final class PhotoViewer {
   private JDialog dialog;
   private final ViewerDock dock;
   private final PresetLabel category = new PresetLabel();
+  private final PhotoTagLookup taggedLookup = new PhotoTagLookup();
+  private final JComboBox<String> taggedPhotos = new JComboBox<>();
+  private OsmPrimitive taggedTarget;
+  private List<String> taggedIds = List.of();
+  private boolean configuringTaggedPhotos;
+  private boolean resolvingTaggedPhoto;
   private final MappingPanel mapping =
       new MappingPanel(() -> this.selectedPlace, () -> this.selectedPhoto);
   private FullPhotoView fullPhoto;
@@ -134,7 +141,113 @@ final class PhotoViewer {
     return new PhotoPositions.Gallery(selectedPlace, gallery, selectedId);
   }
 
+  boolean cancelTaggedSelection() {
+    boolean wasTagged = taggedTarget != null;
+    if (resolvingTaggedPhoto || wasTagged && selectedPhoto == null) cancel();
+    taggedTarget = null;
+    taggedIds = List.of();
+    taggedPhotos.setVisible(false);
+    return wasTagged;
+  }
+
+  void taggedPhotos(OsmPrimitive target, List<String> ids) {
+    if (target == taggedTarget && ids.equals(taggedIds)) return;
+    cancelTaggedSelection();
+    taggedTarget = target;
+    taggedIds = List.copyOf(ids);
+    configuringTaggedPhotos = true;
+    taggedPhotos.setModel(new DefaultComboBoxModel<>(ids.toArray(String[]::new)));
+    taggedPhotos.setVisible(ids.size() > 1);
+    configuringTaggedPhotos = false;
+    lookupTaggedPhoto(ids.getFirst());
+  }
+
+  private void lookupTaggedPhoto(String photoId) {
+    if (taggedTarget == null || !taggedIds.contains(photoId)) return;
+    taggedPhotos.setToolTipText(tr("Tagged photos") + " | " + photoId);
+    if (selectedPlace != null && gallery.stream().anyMatch(photo -> photo.id().equals(photoId))) {
+      openPhoto(selectedPlace, photoId);
+      mapping.refresh();
+      return;
+    }
+    cancel();
+    cancelText();
+    filterGeneration++;
+    galleryEpoch++;
+    if (pendingFilter != null) pendingFilter.cancel(true);
+    completeGallery = null;
+    selectedPlace = null;
+    selectedPhoto = null;
+    selectedId = null;
+    selectedWebsite = null;
+    gallery = List.of();
+    photoPositions.accept(photoPositions());
+    strip.removeAll();
+    strip.revalidate();
+    strip.repaint();
+    mapping.setVisible(false);
+    title.setText(tr("Photographed objects"));
+    title.setVisible(true);
+    notice.setVisible(false);
+    category.setText("");
+    osmStatus.setVisible(false);
+    credit.setText(" ");
+    photographer.setVisible(false);
+    galleryCount.setText(" ");
+    open.setEnabled(false);
+    report.setEnabled(false);
+    zoomPlace.setEnabled(false);
+    zoomPhoto.setEnabled(false);
+    photoFilter.configure(PhotoFilters.bundled(), false);
+    filterStatus.setVisible(false);
+    reload.setVisible(false);
+    canvas.setPlaceholder(tr("Loading this place''s photos…"));
+    show();
+    long request = generation;
+    resolvingTaggedPhoto = true;
+    retry =
+        () -> {
+          taggedLookup.forget(photoId);
+          lookupTaggedPhoto(photoId);
+        };
+    pending =
+        worker.submit(
+            () -> {
+              try {
+                var place = taggedLookup.resolve(photoId);
+                SwingUtilities.invokeLater(
+                    () -> {
+                      if (disposed || request != generation) return;
+                      resolvingTaggedPhoto = false;
+                      if (place.isPresent()) openPhoto(place.get(), photoId);
+                      else error(request, tr("Tagged photo unavailable"));
+                    });
+              } catch (Exception failure) {
+                SwingUtilities.invokeLater(
+                    () -> {
+                      if (disposed || request != generation) return;
+                      resolvingTaggedPhoto = false;
+                      error(
+                          request,
+                          tr("This place''s photos are unavailable. Use Reload when ready."));
+                    });
+              }
+            });
+  }
+
   void photo(Place place, String photoId) {
+    boolean wasTagged = cancelTaggedSelection();
+    if (wasTagged
+        && selectedPlace != null
+        && selectedPlace.fid().equals(place.fid())
+        && !gallery.isEmpty()) {
+      mapping.setVisible(true);
+      mapping.refresh();
+    }
+    openPhoto(place, photoId);
+  }
+
+  private void openPhoto(Place place, String photoId) {
     if (selectedPlace != null && selectedPlace.fid().equals(place.fid())) {
       for (Photo photo : gallery)
         if (photo.id().equals(photoId)) {
@@ -159,6 +272,8 @@ final class PhotoViewer {
         target -> {
           refreshReferenceHeading();
           refreshOsmStatus(target);
+          if (taggedTarget != null)
+            mapping.setVisible(target == taggedTarget && !gallery.isEmpty());
         });
     title.setText(tr("Photographed objects"));
     JPanel content = new ViewerContent(canvas);
@@ -211,6 +326,39 @@ final class PhotoViewer {
     osmStatus.setVisible(false);
     heading.add(osmStatus);
     heading.add(notice);
+    taggedPhotos.setAlignmentX(Component.LEFT_ALIGNMENT);
+    taggedPhotos.setMaximumSize(
+        new Dimension(Integer.MAX_VALUE, taggedPhotos.getPreferredSize().height));
+    taggedPhotos.setRenderer(
+        new DefaultListCellRenderer() {
+          @Override
+          public Component getListCellRendererComponent(
+              JList<?> list, Object value, int index, boolean selected, boolean focus) {
+            int position = index < 0 ? taggedPhotos.getSelectedIndex() : index;
+            String label =
+                position < 0
+                    ? tr("Tagged photos")
+                    : index < 0
+                        ? tr("Tagged photos")
+                            + " "
+                            + (position + 1)
+                            + "/"
+                            + taggedPhotos.getItemCount()
+                        : tr("Photo {0} of {1}", position + 1, taggedPhotos.getItemCount())
+                            + " | "
+                            + value;
+            return super.getListCellRendererComponent(list, label, index, selected, focus);
+          }
+        });
+    taggedPhotos.setToolTipText(tr("Tagged photos"));
+    taggedPhotos.getAccessibleContext().setAccessibleName(tr("Tagged photos"));
+    taggedPhotos.setVisible(false);
+    taggedPhotos.addActionListener(
+        e -> {
+          if (!configuringTaggedPhotos && taggedPhotos.getSelectedItem() instanceof String id)
+            lookupTaggedPhoto(id);
+        });
+    heading.add(taggedPhotos);
     notice.setVisible(false);
     gers.setAlignmentX(Component.LEFT_ALIGNMENT);
     gers.setEditable(false);
@@ -518,6 +666,7 @@ final class PhotoViewer {
   }
 
   void place(Place place) {
+    cancelTaggedSelection();
     history.reset();
     loadPlace(place, null, "", 0, 0);
   }
@@ -583,7 +732,13 @@ final class PhotoViewer {
     canvas.setPlaceholder(tr("Loading this place''s photos…"));
     sourceDetails(place);
     show();
-    retry = () -> loadPlace(place, preferredPhotoId);
+    retry =
+        taggedTarget != null && preferredPhotoId != null
+            ? () -> {
+              taggedLookup.forget(preferredPhotoId);
+              lookupTaggedPhoto(preferredPhotoId);
+            }
+            : () -> loadPlace(place, preferredPhotoId);
     pending =
         worker.submit(
             () -> {
@@ -594,7 +749,15 @@ final class PhotoViewer {
                     () -> {
                       if (disposed || request != generation) return;
                       selectedPlace = detail;
-                      if (VectorDiscovery.enabled()) mapping.setVisible(!detail.photos().isEmpty());
+                      taggedLookup.remember(detail);
+                      if (VectorDiscovery.enabled())
+                        mapping.setVisible(
+                            !detail.photos().isEmpty()
+                                && (taggedTarget == null
+                                    || MappingEdits.target(
+                                            detail,
+                                            MainApplication.getLayerManager().getEditDataSet())
+                                        == taggedTarget));
                       photoFilter.configure(
                           page.filters() == null ? PhotoFilters.bundled() : page.filters(),
                           page.filters() != null);
@@ -603,6 +766,7 @@ final class PhotoViewer {
                               ? tr("Photo filters unavailable from this API")
                               : tr("Filter photos"));
                       appliedFilters = photoFilter.selection();
+                      gallery = detail.photos();
                       refreshReferenceHeading();
                       mapping.refresh();
                       if (detail.photos().isEmpty()) {
@@ -611,7 +775,6 @@ final class PhotoViewer {
                         sourceDetails(detail);
                         return;
                       }
-                      gallery = detail.photos();
                       nextCursor = page.nextCursor();
                       Photo chosen =
                           preferredPhotoId == null
@@ -750,6 +913,7 @@ final class PhotoViewer {
   }
 
   private void cancel() {
+    resolvingTaggedPhoto = false;
     if (fullPhoto != null) {
       fullPhoto.dispose();
       fullPhoto = null;

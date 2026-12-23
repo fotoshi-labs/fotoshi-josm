@@ -1049,3 +1049,9 @@ msgstr "Carica più dettagli"
 
 msgid "More detail unavailable. The current photo is still displayed."
 msgstr "Ulteriori dettagli non disponibili. La foto attuale rimane visualizzata."
+
+msgid "Tagged photos"
+msgstr "Foto associate"
+
+msgid "Tagged photo unavailable"
+msgstr "Foto associata non disponibile"

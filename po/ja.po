@@ -1037,3 +1037,9 @@ msgstr "詳細画像を読み込む"
 
 msgid "More detail unavailable. The current photo is still displayed."
 msgstr "詳細画像を取得できません。現在の写真を表示しています。"
+
+msgid "Tagged photos"
+msgstr "タグ付けされた写真"
+
+msgid "Tagged photo unavailable"
+msgstr "タグ付けされた写真を利用できません"

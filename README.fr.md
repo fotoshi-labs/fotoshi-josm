@@ -2,7 +2,9 @@
 
 Affichez les lieux photographiés sur la carte, parcourez leurs photos et extrayez le texte d’une zone sélectionnée. Aucune clé API nécessaire.
 
-**Version de test :** Java 21+, JOSM 19678+. Aucune modification automatique d’OSM.
+**Configuration requise :** Java 21+, JOSM 19678+. Aucune modification automatique d’OSM.
+
+Dans les préférences de JOSM, actualisez la liste des greffons, activez `fotoshi` et redémarrez.
 
 Compilez avec `./build.sh test`. Copiez `dist/fotoshi.jar` dans le dossier `plugins/` des données utilisateur de JOSM, ajoutez `fotoshi` à la préférence avancée `plugins`, puis redémarrez. Ouvrez **Imagerie → Fotoshi | Place Photos** (le nom du menu dépend de la langue de JOSM).
 

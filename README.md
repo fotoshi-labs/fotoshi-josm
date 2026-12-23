@@ -5,11 +5,14 @@
 Browse photographed places and use their photos while editing OpenStreetMap in
 [JOSM](https://josm.openstreetmap.de/). No Fotoshi account or API key is required.
 
-**Development preview — Java 21+, JOSM 19678 or newer.** Not yet in the JOSM plugin catalogue.
+**Requires Java 21+ and JOSM 19678 or newer.**
 
 ## Install
 
-Download `fotoshi.jar` from [GitHub Releases](https://github.com/fotoshi-labs/fotoshi-josm/releases),
+Open JOSM Preferences → Plugins, refresh the plugin list, enable `fotoshi` and restart.
+Open **Imagery → Fotoshi | Place Photos**. Selecting a photo-tagged object also opens its photo.
+
+For manual installation, download `fotoshi.jar` from [GitHub Releases](https://github.com/fotoshi-labs/fotoshi-josm/releases),
 or build with `./build.sh test`. Close JOSM, copy the JAR to the JOSM user-data
 `plugins/` directory, add `fotoshi` to the advanced `plugins` preference, and
 restart. Open **Imagery → Fotoshi | Place Photos**.
@@ -34,6 +37,8 @@ OpenStreetMap, Fotoshi contributors and Overture Maps. The viewer can dock,
 enlarge photos, zoom and pan, and fit the map to a place or photo. Photos load
 at up to 1280 pixels by default; **Load more detail** requests a 2048-pixel rendition.
 Review mode lists photographed places and tag suggestions within downloaded map areas.
+Selecting an object with a Fotoshi photo tag can open its exact photo even when
+its place is outside the loaded coverage.
 
 The funnel icon inside the photo above its fit/zoom controls filters a place’s photos by scene
 and photo type. All types are enabled by default. See [photo filters](docs/PHOTO_FILTERS.md)

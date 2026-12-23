@@ -7,6 +7,7 @@ import java.awt.event.ActionEvent;
 import javax.swing.*;
 import org.openstreetmap.josm.actions.JosmAction;
 import org.openstreetmap.josm.data.osm.DataSelectionListener;
+import org.openstreetmap.josm.data.osm.OsmPrimitive;
 import org.openstreetmap.josm.data.osm.event.SelectionEventManager;
 import org.openstreetmap.josm.gui.*;
 import org.openstreetmap.josm.plugins.*;
@@ -18,28 +19,47 @@ public final class FotoshiPlugin extends Plugin implements Destroyable {
   private final JosmAction activate;
   private final DataSelectionListener selection =
       event -> {
-        if (viewer == null
-            || MainApplication.getLayerManager().getLayersOfType(CoverageLayer.class).isEmpty())
+        if (event.getSelection().size() != 1) {
+          if (viewer != null) viewer.cancelTaggedSelection();
           return;
-        if (event.getSelection().size() != 1) return;
-        var primitive = event.getSelection().iterator().next();
-        String osmId = primitive.getType().getAPIName().substring(0, 1) + primitive.getUniqueId();
-        var local = MappingEdits.mappedSuggestions(primitive.getDataSet());
-        for (var layer : MainApplication.getLayerManager().getLayersOfType(CoverageLayer.class)) {
-          Place place = primitive.isNew() ? null : layer.forOsm(osmId);
-          if (place == null)
-            place =
-                layer.places().stream()
-                    .filter(p -> local.get(p.fid()) == primitive)
-                    .findFirst()
-                    .orElse(null);
-          if (place != null) {
-            Place current = viewer.photoPositions().place();
-            if (current == null || !current.fid().equals(place.fid())) layer.select(place);
-            break;
-          }
         }
+        selectObject(event.getSelection().iterator().next());
       };
+
+  private void selectObject(OsmPrimitive primitive) {
+    if (viewer == null) {
+      var ids = PhotoTagLookup.ids(primitive.getKeys());
+      if (!ids.isEmpty() && MainApplication.getMap() != null) {
+        ensureViewer();
+        viewer.taggedPhotos(primitive, ids);
+      }
+      return;
+    }
+    String osmId = primitive.getType().getAPIName().substring(0, 1) + primitive.getUniqueId();
+    var layers = MainApplication.getLayerManager().getLayersOfType(CoverageLayer.class);
+    var local =
+        layers.isEmpty()
+            ? java.util.Map.<String, OsmPrimitive>of()
+            : MappingEdits.mappedSuggestions(primitive.getDataSet());
+    for (var layer : layers) {
+      Place place = primitive.isNew() ? null : layer.forOsm(osmId);
+      if (place == null)
+        place =
+            layer.places().stream()
+                .filter(p -> local.get(p.fid()) == primitive)
+                .findFirst()
+                .orElse(null);
+      if (place != null) {
+        boolean wasTagged = viewer.cancelTaggedSelection();
+        Place current = viewer.photoPositions().place();
+        if (wasTagged || current == null || !current.fid().equals(place.fid())) layer.select(place);
+        return;
+      }
+    }
+    var ids = PhotoTagLookup.ids(primitive.getKeys());
+    if (ids.isEmpty()) viewer.cancelTaggedSelection();
+    else viewer.taggedPhotos(primitive, ids);
+  }
 
   public FotoshiPlugin(PluginInformation info) {
     super(info);
@@ -65,15 +85,7 @@ public final class FotoshiPlugin extends Plugin implements Destroyable {
     if (MainApplication.getMap() == null) {
       new org.openstreetmap.josm.actions.NewAction().actionPerformed(null);
     }
-    if (viewer == null) {
-      viewer = new PhotoViewer();
-      viewer.onPhotoPositions(
-          update -> {
-            for (CoverageLayer layer :
-                MainApplication.getLayerManager().getLayersOfType(CoverageLayer.class))
-              layer.updatePhotos(update);
-          });
-    }
+    ensureViewer();
     if (MainApplication.getLayerManager().getLayersOfType(CoverageLayer.class).isEmpty()) {
       CoverageLayer layer =
           new CoverageLayer(
@@ -85,6 +97,21 @@ public final class FotoshiPlugin extends Plugin implements Destroyable {
       MainApplication.getLayerManager().addLayer(layer);
     }
     viewer.show();
+    var data = MainApplication.getLayerManager().getEditDataSet();
+    if (data != null && data.getSelected().size() == 1)
+      selectObject(data.getSelected().iterator().next());
+  }
+
+  private void ensureViewer() {
+    if (viewer == null) {
+      viewer = new PhotoViewer();
+      viewer.onPhotoPositions(
+          update -> {
+            for (CoverageLayer layer :
+                MainApplication.getLayerManager().getLayersOfType(CoverageLayer.class))
+              layer.updatePhotos(update);
+          });
+    }
   }
 
   @Override
