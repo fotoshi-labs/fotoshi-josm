@@ -8,6 +8,15 @@ query. Galleries use cursor pagination and load on selection. Public renditions
 are limited to 1280 pixels by default, with an explicit signed 2048-pixel detail
 request. Requests have timeouts and response-size limits.
 
+If a selected OSM object contains `fotoshi`, `fotoshi:photo` or `image:fotoshi`
+references and no matching place is loaded, the viewer resolves the selected
+photo via `GET https://api.fotoshi.com/v1/places?oid=<photo_id>&limit=1` and
+opens the exact photo through the editor gallery. Only the matching FID is
+retained; gallery eligibility and attribution still come from the editor API.
+The bounded session cache includes missing IDs and is populated from loaded
+galleries. An explicit Reload can recheck an unavailable reference. No lookup
+is made when panning or zooming.
+
 OCR requires an explicit user request and a selected photo crop. It is a remote
 service operation, unlike local opening-hours formatting. Errors do not
 automatically repeat OCR requests. Photos may disappear following moderation.

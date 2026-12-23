@@ -2,7 +2,7 @@
 
 Generated from [po/fotoshi.pot](../po/fotoshi.pot). Edit English copy in Java source, then run `./scripts/extract-translations.sh`; do not edit this list by hand.
 
-203 messages. English is the source language. Plugin catalogues ship for Brazilian Portuguese, Spanish, French, German, Italian, Korean and Japanese.
+205 messages. English is the source language. Plugin catalogues ship for Brazilian Portuguese, Spanish, French, German, Italian, Korean and Japanese.
 
 Preserve `{0}`, `{1}`, etc., plural variants, and doubled apostrophes (`''`, required by MessageFormat). Keep brands and licence codes unchanged. See [localization](LOCALIZATION.md) for the PO review/compilation workflow.
 
@@ -211,3 +211,5 @@ Preserve `{0}`, `{1}`, etc., plural variants, and doubled apostrophes (`''`, req
 | Keep the existing survey date. |  |
 | Load more detail |  |
 | More detail unavailable. The current photo is still displayed. |  |
+| Tagged photos |  |
+| Tagged photo unavailable |  |

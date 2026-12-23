@@ -1029,3 +1029,9 @@ msgstr "더 자세히 보기"
 
 msgid "More detail unavailable. The current photo is still displayed."
 msgstr "상세 이미지를 사용할 수 없습니다. 현재 사진이 계속 표시됩니다."
+
+msgid "Tagged photos"
+msgstr "연결된 사진"
+
+msgid "Tagged photo unavailable"
+msgstr "연결된 사진을 사용할 수 없습니다"

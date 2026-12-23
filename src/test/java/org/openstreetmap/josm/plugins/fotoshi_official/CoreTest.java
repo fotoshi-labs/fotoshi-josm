@@ -10,6 +10,68 @@ public final class CoreTest {
   private CoreTest() {}
 
   public static void main(String[] args) throws Exception {
+    check(
+        PhotoTagLookup.ids(
+                Map.of(
+                    "fotoshi",
+                    " first ; second",
+                    "image:fotoshi",
+                    "second;third;bad/id",
+                    "fotoshi:photo",
+                    "legacy"))
+            .equals(java.util.List.of("first", "second", "legacy", "third")),
+        "Parse current and legacy photo tags, ordered and unique");
+    var lookupCalls = new java.util.concurrent.atomic.AtomicInteger();
+    byte[] lookupBody =
+        """
+[{"fid":"place-lookup","geom":{"x":8,"y":47},"osm_type":"w","osm_id":"123","images":[{"oid":"photo-lookup","fid":"place-lookup"}]}]
+"""
+            .getBytes(StandardCharsets.UTF_8);
+    var lookup =
+        new PhotoTagLookup(
+            url -> {
+              lookupCalls.incrementAndGet();
+              if (url.contains("oid=photo-lookup&")) return lookupBody;
+              return "[]".getBytes(StandardCharsets.UTF_8);
+            });
+    var resolved = lookup.resolve("photo-lookup").orElseThrow();
+    check(
+        resolved.fid().equals("place-lookup") && resolved.osmId().equals("w123"),
+        "Resolve exact photo to place");
+    check(
+        lookup.resolve("photo-lookup").orElseThrow().fid().equals(resolved.fid())
+            && lookupCalls.get() == 1,
+        "Repeated selection needs no lookup");
+    check(
+        lookup.resolve("missing").isEmpty()
+            && lookup.resolve("missing").isEmpty()
+            && lookupCalls.get() == 2,
+        "Missing photo cached");
+    lookup.forget("missing");
+    check(
+        lookup.resolve("missing").isEmpty() && lookupCalls.get() == 3,
+        "Explicit reload rechecks negative cache");
+    try {
+      PhotoTagLookup.parse(lookupBody, "unrelated");
+      throw new AssertionError("Unrelated photo accepted");
+    } catch (java.io.IOException expected) {
+    }
+    var retryCalls = new java.util.concurrent.atomic.AtomicInteger();
+    var transientLookup =
+        new PhotoTagLookup(
+            url -> {
+              if (retryCalls.incrementAndGet() == 1)
+                throw new Network.HttpFailure(429, "Rate limited");
+              return lookupBody;
+            });
+    try {
+      transientLookup.resolve("photo-lookup");
+      throw new AssertionError("Rate limit ignored");
+    } catch (Network.HttpFailure expected) {
+    }
+    check(
+        transientLookup.resolve("photo-lookup").isPresent() && retryCalls.get() == 2,
+        "Transient error remains retryable");
     String largePhoto = "https://cdn.fotoshi.com/images/photo-123-2560.jpeg?v=rev";
     check(
         MediaGrant.mediumUrl(largePhoto)

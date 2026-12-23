@@ -1048,3 +1048,9 @@ msgstr "Mehr Details laden"
 
 msgid "More detail unavailable. The current photo is still displayed."
 msgstr "Weitere Details nicht verfügbar. Das aktuelle Foto wird weiterhin angezeigt."
+
+msgid "Tagged photos"
+msgstr "Verknüpfte Fotos"
+
+msgid "Tagged photo unavailable"
+msgstr "Verknüpftes Foto nicht verfügbar"

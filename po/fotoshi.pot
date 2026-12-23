@@ -1039,3 +1039,11 @@ msgstr ""
 #: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java
 msgid "More detail unavailable. The current photo is still displayed."
 msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java
+msgid "Tagged photos"
+msgstr ""
+
+#: src/main/java/org/openstreetmap/josm/plugins/fotoshi_official/PhotoViewer.java
+msgid "Tagged photo unavailable"
+msgstr ""
