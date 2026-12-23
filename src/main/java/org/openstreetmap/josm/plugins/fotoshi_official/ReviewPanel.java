@@ -46,7 +46,7 @@ final class ReviewPanel extends JPanel {
   private final JButton resume = new JButton(tr("Start review"));
   private final JButton previous = new JButton(tr("Previous"));
   private final JButton skip = new JButton(tr("Skip"));
-  private final JButton done = new JButton(tr("Mark reviewed & next"));
+  private final JButton done = new PrimaryButton(tr("Mark reviewed & next"));
   private final JButton undo = new JButton(tr("Undo review"));
   private final JButton retrySkipped = new JButton(tr("Review skipped"));
   private final JPanel queueControls = new JPanel(new GridLayout(0, 1));
@@ -185,7 +185,11 @@ final class ReviewPanel extends JPanel {
           name.setForeground(foreground);
           detail.setForeground(foreground);
           name.setText(entry.toString());
-          detail.setText(entry.place().category());
+          var defining = entry.place().definingTags();
+          detail.setText(
+              defining.entrySet().stream()
+                  .map(tag -> tag.getKey() + "=" + tag.getValue())
+                  .collect(java.util.stream.Collectors.joining(" · ")));
           preview.setIcon(previews.get(entry.photoId()));
           return row;
         });
@@ -420,37 +424,10 @@ final class ReviewPanel extends JPanel {
         result, response.isNull("next_cursor") ? null : response.getJsonObject("next_cursor"));
   }
 
-  private static OsmPrimitive linkedObject(Place place, DataSet data) {
-    if (data == null || place.osmId().isBlank()) return null;
-    var object =
-        data.getPrimitiveById(
-            org.openstreetmap.josm.data.osm.SimplePrimitiveId.fromString(place.osmId()));
-    return object != null && object.isUsable() ? object : null;
-  }
-
-  private static Map<String, OsmPrimitive> mappedPlaces(DataSet data) {
-    if (data == null) return Map.of();
-    Map<String, OsmPrimitive> mapped = new HashMap<>();
-    Set<String> ambiguous = new HashSet<>();
-    for (var object : data.allPrimitives()) {
-      if (!object.isUsable()) continue;
-      for (String key : List.of("ref:fotoshi", "fotoshi:feature", "fotoshi:place")) {
-        String value = object.get(key);
-        if (value == null) continue;
-        for (String id : value.split(";")) {
-          String fid = id.strip();
-          if (fid.isEmpty()) continue;
-          var previous = mapped.putIfAbsent(fid, object);
-          if (previous != null && previous != object) ambiguous.add(fid);
-        }
-      }
-    }
-    ambiguous.forEach(mapped::remove);
-    return mapped;
-  }
-
   private OsmPrimitive localObject(Place place) {
-    return place.osmId().isBlank() ? mapped.get(place.fid()) : linkedObject(place, reviewData);
+    return place.osmId().isBlank()
+        ? mapped.get(place.fid())
+        : ReferenceTags.object(place, reviewData);
   }
 
   private void loadVisiblePreview() {
@@ -562,7 +539,7 @@ final class ReviewPanel extends JPanel {
 
   private List<Entry> pending() {
     reviewData = MainApplication.getLayerManager().getEditDataSet();
-    mapped = mappedPlaces(reviewData);
+    mapped = MappingEdits.mappedSuggestions(reviewData);
     var stream =
         entries.stream()
             .filter(this::eligible)
@@ -587,7 +564,8 @@ final class ReviewPanel extends JPanel {
     if (layer == null || MainApplication.getMap() == null) return;
     active = entry;
     Config.getPref().put(PREFIX + "last", entry.place().fid());
-    var object = linkedObject(entry.place(), MainApplication.getLayerManager().getEditDataSet());
+    var object =
+        ReferenceTags.object(entry.place(), MainApplication.getLayerManager().getEditDataSet());
     String photoId =
         object == null
             ? entry.photoId()

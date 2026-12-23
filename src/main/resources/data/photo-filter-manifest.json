@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "options": [
+    { "id": "indoor", "label": "Indoor", "field": "scene_type" },
+    { "id": "outdoor", "label": "Outdoor", "field": "scene_type" },
+    { "id": "entrance", "label": "Entrance", "field": "photo_types" },
+    { "id": "food", "label": "Food", "field": "photo_types" },
+    { "id": "accessibility", "label": "Accessibility", "field": "photo_types" },
+    { "id": "menu", "label": "Menu", "field": "photo_types" },
+    { "id": "information", "label": "Information", "field": "photo_types" },
+    { "id": "construction", "label": "Construction", "field": "photo_types" },
+    { "id": "unclassified", "label": "Unclassified", "field": "unclassified" }
+  ]
+}

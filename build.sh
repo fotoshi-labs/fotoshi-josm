@@ -36,18 +36,28 @@ Plugin-Class: org.openstreetmap.josm.plugins.fotoshi_official.FotoshiPlugin
 Plugin-Mainversion: 19678
 Plugin-Minimum-Java-Version: 21
 Plugin-Version: $PLUGIN_VERSION
-Plugin-Description: Coverage-first, place-linked Fotoshi imagery for mapping
-Plugin-Author: Fotoshi contributors
+Plugin-Description: Fotoshi — photographed places and photos for mapping
+Author: Fotoshi contributors
+Plugin-Icon: images/fotoshi.svg
 Plugin-Link: https://github.com/fotoshi-labs/fotoshi-josm
 Plugin-License: GPL-2.0-or-later
 
 MANIFEST
-jar --create --file dist/fotoshi_official.jar --manifest build/MANIFEST.MF -C build/classes . -C . LICENSE
+jar --create --file dist/fotoshi_official.jar --manifest build/MANIFEST.MF -C build/classes . -C . LICENSE -C . THIRD_PARTY_NOTICES.md -C . licenses
 if [ -d src/main/resources ]; then
   jar --update --file dist/fotoshi_official.jar -C src/main/resources .
 fi
+cp dist/fotoshi_official.jar dist/fotoshi.jar
 if [ "${1:-}" = test ]; then
   find src/test/java -name '*.java' > build/tests
   javac --release 21 -cp "$JOSM_JAR${CP_SEPARATOR}build/classes" -d build/test-classes @build/tests
   java -ea -Djava.awt.headless=true -cp "$JOSM_JAR${CP_SEPARATOR}build/classes${CP_SEPARATOR}build/test-classes" org.openstreetmap.josm.plugins.fotoshi_official.CoreTest
+  java -ea -Djava.awt.headless=true -cp "$JOSM_JAR${CP_SEPARATOR}build/classes${CP_SEPARATOR}build/test-classes" org.openstreetmap.josm.plugins.fotoshi_official.TranslationSmoke
+  java -ea -Djava.awt.headless=true -cp "$JOSM_JAR${CP_SEPARATOR}build/classes${CP_SEPARATOR}build/test-classes" org.openstreetmap.josm.plugins.fotoshi_official.OpeningHoursTest
+  java -ea -Djava.awt.headless=true -cp "$JOSM_JAR${CP_SEPARATOR}build/classes${CP_SEPARATOR}build/test-classes" org.openstreetmap.josm.plugins.fotoshi_official.PhotoPositionsTest
+  java -ea -Djava.awt.headless=true -cp "$JOSM_JAR${CP_SEPARATOR}build/classes${CP_SEPARATOR}build/test-classes" org.openstreetmap.josm.plugins.fotoshi_official.SuggestionsTest
+  java -ea -Djava.awt.headless=true -cp "$JOSM_JAR${CP_SEPARATOR}build/classes${CP_SEPARATOR}build/test-classes" org.openstreetmap.josm.plugins.fotoshi_official.SuggestionTableTest
+  java -ea -Djava.awt.headless=true -cp "$JOSM_JAR${CP_SEPARATOR}build/classes${CP_SEPARATOR}build/test-classes" org.openstreetmap.josm.plugins.fotoshi_official.MappingEditsTest
+  java -ea -Djava.awt.headless=true -cp "$JOSM_JAR${CP_SEPARATOR}build/classes${CP_SEPARATOR}build/test-classes" org.openstreetmap.josm.plugins.fotoshi_official.ReferenceTagsTest
+  java -ea -Djava.awt.headless=true -cp "$JOSM_JAR${CP_SEPARATOR}build/classes${CP_SEPARATOR}src/main/resources${CP_SEPARATOR}build/test-classes" org.openstreetmap.josm.plugins.fotoshi_official.PhotoFiltersTest
 fi

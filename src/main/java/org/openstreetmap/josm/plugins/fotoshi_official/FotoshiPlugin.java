@@ -24,13 +24,19 @@ public final class FotoshiPlugin extends Plugin implements Destroyable {
         if (event.getSelection().size() != 1) return;
         var primitive = event.getSelection().iterator().next();
         String osmId = primitive.getType().getAPIName().substring(0, 1) + primitive.getUniqueId();
-        if (!primitive.isNew()) {
-          for (var layer : MainApplication.getLayerManager().getLayersOfType(CoverageLayer.class)) {
-            Place place = layer.forOsm(osmId);
-            if (place != null) {
-              layer.select(place);
-              break;
-            }
+        var local = MappingEdits.mappedSuggestions(primitive.getDataSet());
+        for (var layer : MainApplication.getLayerManager().getLayersOfType(CoverageLayer.class)) {
+          Place place = primitive.isNew() ? null : layer.forOsm(osmId);
+          if (place == null)
+            place =
+                layer.places().stream()
+                    .filter(p -> local.get(p.fid()) == primitive)
+                    .findFirst()
+                    .orElse(null);
+          if (place != null) {
+            Place current = viewer.photoPositions().place();
+            if (current == null || !current.fid().equals(place.fid())) layer.select(place);
+            break;
           }
         }
       };
@@ -39,9 +45,9 @@ public final class FotoshiPlugin extends Plugin implements Destroyable {
     super(info);
     activate =
         new JosmAction(
-            tr("Fotoshi Coverage"),
-            "dialogs/geoimage",
-            tr("Show photographed-object coverage"),
+            tr("Fotoshi | Place Photos"),
+            "fotoshi",
+            tr("Open place photos and review photographed places"),
             null,
             false) {
           private static final long serialVersionUID = 1L;
@@ -59,14 +65,25 @@ public final class FotoshiPlugin extends Plugin implements Destroyable {
     if (MainApplication.getMap() == null) {
       new org.openstreetmap.josm.actions.NewAction().actionPerformed(null);
     }
-    if (viewer == null) viewer = new PhotoViewer();
-    if (MainApplication.getLayerManager().getLayersOfType(CoverageLayer.class).isEmpty())
-      MainApplication.getLayerManager()
-          .addLayer(
-              new CoverageLayer(
-                  MainApplication.getMap().mapView,
-                  place -> viewer.place(place),
-                  message -> MainApplication.getMap().statusLine.setHelpText(message)));
+    if (viewer == null) {
+      viewer = new PhotoViewer();
+      viewer.onPhotoPositions(
+          update -> {
+            for (CoverageLayer layer :
+                MainApplication.getLayerManager().getLayersOfType(CoverageLayer.class))
+              layer.updatePhotos(update);
+          });
+    }
+    if (MainApplication.getLayerManager().getLayersOfType(CoverageLayer.class).isEmpty()) {
+      CoverageLayer layer =
+          new CoverageLayer(
+              MainApplication.getMap().mapView,
+              place -> viewer.place(place),
+              message -> MainApplication.getMap().statusLine.setHelpText(message));
+      layer.onPhotoSelected((place, photoId) -> viewer.photo(place, photoId));
+      layer.updatePhotos(viewer.photoPositions());
+      MainApplication.getLayerManager().addLayer(layer);
+    }
     viewer.show();
   }
 

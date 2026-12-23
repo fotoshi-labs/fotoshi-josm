@@ -1,0 +1,35 @@
+name: Native plugin installation
+on:
+  workflow_dispatch:
+concurrency:
+  group: manual-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  install:
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Install JAR into an isolated profile and open JOSM and Fotoshi
+        shell: bash
+        env:
+          FOTOSHI_GUI_MAIN: InstallSmoke
+          FOTOSHI_GUI_PROFILE: native-install
+          FOTOSHI_SCREENSHOTS: .cache/native-install-proof
+        run: ./scripts/gui-smoke.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-install-${{ matrix.os }}
+          retention-days: 7
+          path: .cache/native-install-proof

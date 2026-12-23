@@ -23,6 +23,31 @@ public final class InstallSmoke {
     }
   }
 
+  private static JButton findButton(Container root, String label) {
+    for (Component child : root.getComponents()) {
+      if (child instanceof JButton button && button.isShowing() && label.equals(button.getText()))
+        return button;
+      if (child instanceof Container container) {
+        JButton result = findButton(container, label);
+        if (result != null) return result;
+      }
+    }
+    return null;
+  }
+
+  private static AbstractButton findToggle(Container root, String label) {
+    for (Component child : root.getComponents()) {
+      if (child instanceof JToggleButton button
+          && button.isShowing()
+          && label.equals(button.getText())) return button;
+      if (child instanceof Container container) {
+        AbstractButton result = findToggle(container, label);
+        if (result != null) return result;
+      }
+    }
+    return null;
+  }
+
   public static void main(String[] args) {
     new Thread(
             () -> {
@@ -32,7 +57,9 @@ public final class InstallSmoke {
                     () -> {
                       if (GraphicsEnvironment.isHeadless())
                         throw new AssertionError("Graphical session required");
-                      Object plugin = PluginHandler.getPlugin("fotoshi_official");
+                      String pluginId =
+                          System.getProperty("fotoshi.test.pluginId", "fotoshi_official");
+                      Object plugin = PluginHandler.getPlugin(pluginId);
                       if (plugin == null) throw new AssertionError("Installed plugin not loaded");
                       String location =
                           plugin
@@ -41,14 +68,15 @@ public final class InstallSmoke {
                               .getCodeSource()
                               .getLocation()
                               .toString();
-                      if (!location.endsWith("/plugins/fotoshi_official.jar"))
+                      if (!location.endsWith("/plugins/" + pluginId + ".jar"))
                         throw new AssertionError("Unexpected plugin location: " + location);
                       MainApplication.getMainFrame().setBounds(20, 20, 1000, 700);
                       var menu = MainApplication.getMenu().imageryMenu;
                       for (int i = 0; i < menu.getItemCount(); i++) {
                         var item = menu.getItem(i);
-                        if (item != null && "Fotoshi Coverage".equals(item.getText()))
-                          item.doClick();
+                        if (item != null
+                            && org.openstreetmap.josm.tools.I18n.tr("Fotoshi | Place Photos")
+                                .equals(item.getText())) item.doClick();
                       }
                       long layers =
                           MainApplication.getLayerManager().getLayers().stream()
@@ -57,21 +85,15 @@ public final class InstallSmoke {
                               .count();
                       if (layers != 1)
                         throw new AssertionError("Plugin menu did not create a layer");
-                      try {
-                        var field = plugin.getClass().getDeclaredField("viewer");
-                        field.setAccessible(true);
-                        Object viewer = field.get(plugin);
-                        var show = viewer.getClass().getDeclaredMethod("show");
-                        show.setAccessible(true);
-                        show.invoke(viewer);
-                      } catch (ReflectiveOperationException error) {
-                        throw new AssertionError(error);
-                      }
                       if (java.util.Arrays.stream(Window.getWindows())
                           .noneMatch(
                               window ->
                                   window instanceof JDialog dialog
-                                      && dialog.getTitle().equals("Fotoshi · Photos")
+                                      && dialog
+                                          .getTitle()
+                                          .equals(
+                                              org.openstreetmap.josm.tools.I18n.tr(
+                                                  "Fotoshi | Place Photos"))
                                       && dialog.isVisible()))
                         throw new AssertionError("Viewer missing");
                     });
@@ -83,7 +105,11 @@ public final class InstallSmoke {
                               .getMaximumWindowBounds();
                       for (Window window : Window.getWindows())
                         if (window instanceof JDialog dialog
-                            && dialog.getTitle().equals("Fotoshi · Photos")) {
+                            && dialog
+                                .getTitle()
+                                .equals(
+                                    org.openstreetmap.josm.tools.I18n.tr(
+                                        "Fotoshi | Place Photos"))) {
                           if (!available.contains(dialog.getBounds()))
                             throw new AssertionError("Viewer exceeds usable desktop");
                           assertControls(dialog.getContentPane(), dialog.getBounds());
@@ -103,6 +129,71 @@ public final class InstallSmoke {
                     robot.createScreenCapture(screen),
                     "png",
                     out.resolve("installed-native.png").toFile());
+                SwingUtilities.invokeAndWait(
+                    () -> {
+                      for (Window window : Window.getWindows())
+                        if (window instanceof JDialog dialog
+                            && dialog
+                                .getTitle()
+                                .equals(
+                                    org.openstreetmap.josm.tools.I18n.tr(
+                                        "Fotoshi | Place Photos"))) {
+                          JButton link = findButton(dialog, "Go to Review mode");
+                          if (link == null) throw new AssertionError("Welcome review link missing");
+                          link.doClick();
+                          dialog.validate();
+                          if (findButton(dialog, "Start review") == null)
+                            throw new AssertionError("Welcome link did not open Review");
+                          AbstractButton filters = findToggle(dialog, "Filters");
+                          if (filters == null) throw new AssertionError("Review filters missing");
+                          filters.doClick();
+                          dialog.validate();
+                          if (findButton(dialog, "Apply") == null)
+                            throw new AssertionError("User filter missing");
+                          assertControls(dialog.getContentPane(), dialog.getBounds());
+                          filters.doClick();
+                        }
+                    });
+                Thread.sleep(300);
+                ImageIO.write(
+                    robot.createScreenCapture(screen),
+                    "png",
+                    out.resolve("review-queue.png").toFile());
+                SwingUtilities.invokeAndWait(
+                    () -> {
+                      for (Window window : Window.getWindows())
+                        if (window instanceof JDialog dialog
+                            && dialog.getTitle().equals("Fotoshi | Place Photos"))
+                          dialog.setVisible(false);
+                    });
+                Thread.sleep(300);
+                ImageIO.write(
+                    robot.createScreenCapture(screen),
+                    "png",
+                    out.resolve("layer-icon.png").toFile());
+                JButton[] legendHelp = new JButton[1];
+                SwingUtilities.invokeAndWait(
+                    () -> legendHelp[0] = findButton(MainApplication.getMainFrame(), "?"));
+                if (legendHelp[0] == null) throw new AssertionError("Legend help missing");
+                SwingUtilities.invokeLater(legendHelp[0]::doClick);
+                JDialog[] help = new JDialog[1];
+                for (int attempt = 0; attempt < 20 && help[0] == null; attempt++) {
+                  Thread.sleep(100);
+                  SwingUtilities.invokeAndWait(
+                      () -> {
+                        for (Window window : Window.getWindows())
+                          if (window instanceof JDialog dialog
+                              && dialog.isShowing()
+                              && dialog.getTitle().equals("About photographed places"))
+                            help[0] = dialog;
+                      });
+                }
+                if (help[0] == null) throw new AssertionError("Legend help did not open");
+                ImageIO.write(
+                    robot.createScreenCapture(help[0].getBounds()),
+                    "png",
+                    out.resolve("osm-status-help.png").toFile());
+                SwingUtilities.invokeAndWait(help[0]::dispose);
                 System.out.println(
                     "INSTALL_SMOKE_PASS: "
                         + System.getProperty("os.name")

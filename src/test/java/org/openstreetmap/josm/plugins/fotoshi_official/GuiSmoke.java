@@ -27,7 +27,7 @@ public final class GuiSmoke {
                       activate();
                     });
                 Thread.sleep(15000);
-                Path out = Path.of(System.getProperty("fotoshi.screenshots", "docs/screenshots"));
+                Path out = Path.of(System.getProperty("fotoshi.screenshots", ".cache/screenshots"));
                 Files.createDirectories(out);
                 SwingUtilities.invokeAndWait(
                     () -> {
@@ -48,6 +48,90 @@ public final class GuiSmoke {
                                 + sources);
                     });
                 capture(out.resolve("01-place-sources.png"));
+                if (Boolean.getBoolean("fotoshi.mapOnly")) {
+                  SwingUtilities.invokeAndWait(
+                      () -> {
+                        try {
+                          var field = CoverageLayer.class.getDeclaredField("legendToggle");
+                          field.setAccessible(true);
+                          JButton toggle = (JButton) field.get(layer());
+                          Container panel = toggle.getParent();
+                          int expandedHeight = panel.getHeight();
+                          toggle.doClick();
+                          if (panel.getHeight() >= expandedHeight)
+                            throw new AssertionError("Legend did not collapse");
+                          toggle.doClick();
+                          if (panel.getHeight() != expandedHeight)
+                            throw new AssertionError("Legend did not expand");
+                          layer().setVisible(false);
+                          if (panel.isVisible())
+                            throw new AssertionError("Legend survived hiding layer");
+                          layer().setVisible(true);
+                          if (!panel.isVisible())
+                            throw new AssertionError("Legend did not return with layer");
+                          Rectangle bounds =
+                              new Rectangle(
+                                  0,
+                                  0,
+                                  MainApplication.getMap().mapView.getWidth(),
+                                  MainApplication.getMap().mapView.getHeight());
+                          if (!bounds.contains(panel.getBounds()))
+                            throw new AssertionError("Legend outside map");
+                        } catch (ReflectiveOperationException error) {
+                          throw new AssertionError(error);
+                        }
+                      });
+                  SwingUtilities.invokeAndWait(
+                      () -> {
+                        try {
+                          viewer().show();
+                          var field = PhotoViewer.class.getDeclaredField("simplifyMap");
+                          field.setAccessible(true);
+                          JToggleButton button = (JToggleButton) field.get(viewer());
+                          var action = MainApplication.getMenu().wireFrameToggleAction;
+                          boolean original = action.isSelected();
+                          if (button.isSelected() != original)
+                            throw new AssertionError("Initial wireframe state mismatch");
+                          button.doClick();
+                          if (action.isSelected() == original
+                              || button.isSelected() != action.isSelected())
+                            throw new AssertionError("Viewer did not toggle native wireframe");
+                          var root = SwingUtilities.getRootPane(button);
+                          var key = action.getShortcut().getKeyStroke();
+                          if (key != null
+                              && root.getActionMap()
+                                      .get(
+                                          root.getInputMap(JComponent.WHEN_IN_FOCUSED_WINDOW)
+                                              .get(key))
+                                  != action)
+                            throw new AssertionError(
+                                "Viewer shortcut is not bound to native action");
+                        } catch (ReflectiveOperationException error) {
+                          throw new AssertionError(error);
+                        }
+                      });
+                  Thread.sleep(1000);
+                  capture(out.resolve("02-simplified-map-viewer.png"));
+                  SwingUtilities.invokeAndWait(
+                      () -> {
+                        var action = MainApplication.getMenu().wireFrameToggleAction;
+                        action.actionPerformed(
+                            new java.awt.event.ActionEvent(MainApplication.getMap(), 0, "test"));
+                        try {
+                          var field = PhotoViewer.class.getDeclaredField("simplifyMap");
+                          field.setAccessible(true);
+                          if (((JToggleButton) field.get(viewer())).isSelected()
+                              != action.isSelected())
+                            throw new AssertionError("Native toggle did not synchronize viewer");
+                        } catch (ReflectiveOperationException error) {
+                          throw new AssertionError(error);
+                        }
+                      });
+                  System.out.println(
+                      "MAP_SMOKE_PASS: live three-source overlay; native wireframe toggle, shortcut"
+                          + " binding and bidirectional state");
+                  System.exit(0);
+                }
                 click("7GLFbQLXZKEjjCDOox");
                 waitPhoto("7GLFbQLXZKEjjCDOox");
                 capture(out.resolve("02-overture-place-photos.png"));
@@ -70,7 +154,7 @@ public final class GuiSmoke {
                     () -> {
                       for (Window window : Window.getWindows())
                         if (window instanceof JDialog d
-                            && d.getTitle().equals("Fotoshi · Photos")) {
+                            && d.getTitle().equals("Fotoshi | Place Photos")) {
                           JButton report = findButton(d.getContentPane(), "Report…");
                           if (report == null || !report.isEnabled())
                             throw new AssertionError("Report button missing or disabled");
@@ -145,7 +229,7 @@ public final class GuiSmoke {
                               .filter(
                                   w ->
                                       w instanceof JDialog d
-                                          && d.getTitle().equals("Fotoshi · Photos")
+                                          && d.getTitle().equals("Fotoshi | Place Photos")
                                           && d.isVisible())
                               .count();
                       if (count != 1) throw new AssertionError("Viewer lost or duplicated");
@@ -227,7 +311,8 @@ public final class GuiSmoke {
         () -> {
           viewerButton("›").doClick();
           for (Window window : Window.getWindows())
-            if (window instanceof JDialog dialog && dialog.getTitle().equals("Fotoshi · Photos")) {
+            if (window instanceof JDialog dialog
+                && dialog.getTitle().equals("Fotoshi | Place Photos")) {
               JButton sixth = findAccessibleButton(dialog.getContentPane(), "Photo 6");
               if (sixth == null) throw new AssertionError("Second thumbnail page unavailable");
               sixth.doClick();
@@ -304,7 +389,7 @@ public final class GuiSmoke {
           viewerButton("›").doClick();
           JButton last = null;
           for (Window window : Window.getWindows())
-            if (window instanceof JDialog d && d.getTitle().equals("Fotoshi · Photos"))
+            if (window instanceof JDialog d && d.getTitle().equals("Fotoshi | Place Photos"))
               last = findAccessibleButton(d.getContentPane(), "Photo " + expected.photoCount());
           if (last == null) throw new AssertionError("Final photo missing");
           last.doClick();
@@ -362,6 +447,9 @@ public final class GuiSmoke {
             var bounds =
                 PhotoCanvas.imageBounds(
                     canvas.getWidth(), canvas.getHeight(), image.getWidth(), image.getHeight());
+            viewerButton("Extract text").doClick();
+            if (viewerButton("Extract text").isEnabled())
+              throw new AssertionError("Extraction requires a selection");
             double x = .5311562538146972,
                 y = .10808435852372583,
                 w = .26737499237060547,
@@ -444,7 +532,7 @@ public final class GuiSmoke {
 
   static void assertThumbnailRow() {
     for (Window window : Window.getWindows())
-      if (window instanceof JDialog d && d.getTitle().equals("Fotoshi · Photos")) {
+      if (window instanceof JDialog d && d.getTitle().equals("Fotoshi | Place Photos")) {
         JButton button = findAccessibleButton(d.getContentPane(), "Photo 1");
         if (button == null) button = findAccessibleButton(d.getContentPane(), "Photo 6");
         if (button == null) throw new AssertionError("Missing thumbnail buttons");
@@ -486,7 +574,7 @@ public final class GuiSmoke {
   static void activate() {
     var menu = MainApplication.getMenu().imageryMenu;
     for (int i = 0; i < menu.getItemCount(); i++)
-      if (menu.getItem(i) != null && "Fotoshi Coverage".equals(menu.getItem(i).getText()))
+      if (menu.getItem(i) != null && "Fotoshi | Place Photos".equals(menu.getItem(i).getText()))
         menu.getItem(i).doClick();
   }
 
@@ -512,8 +600,9 @@ public final class GuiSmoke {
             throw new AssertionError(
                 "Clicked " + fid + " but selected " + viewer().selectedPlaceId());
           for (Window w : Window.getWindows())
-            if (w instanceof JDialog d && d.getTitle().equals("Fotoshi · Photos") && d.isVisible())
-              d.setBounds(865, 70, 555, 780);
+            if (w instanceof JDialog d
+                && d.getTitle().equals("Fotoshi | Place Photos")
+                && d.isVisible()) d.setBounds(865, 70, 555, 780);
         });
   }
 
@@ -537,7 +626,7 @@ public final class GuiSmoke {
 
   static JButton viewerButton(String text) {
     for (Window window : Window.getWindows())
-      if (window instanceof JDialog d && d.getTitle().equals("Fotoshi · Photos")) {
+      if (window instanceof JDialog d && d.getTitle().equals("Fotoshi | Place Photos")) {
         JButton result = findButton(d.getContentPane(), text);
         if (result != null) return result;
       }
@@ -545,8 +634,23 @@ public final class GuiSmoke {
   }
 
   static JButton findButton(Container root, String text) {
+    if (root instanceof JTable table && table.getColumnCount() > 2) {
+      for (int row = 0; row < table.getRowCount(); row++) {
+        Component renderer =
+            table.prepareRenderer(
+                table.getCellRenderer(row, table.getColumnCount() - 1),
+                row,
+                table.getColumnCount() - 1);
+        if (renderer instanceof Container container) {
+          JButton button = findButton(container, text);
+          if (button != null) return button;
+        }
+      }
+    }
     for (Component c : root.getComponents()) {
-      if (c instanceof JButton button && text.equals(button.getText())) return button;
+      if (c instanceof JButton button
+          && (text.equals(button.getText())
+              || text.equals(button.getAccessibleContext().getAccessibleName()))) return button;
       if (c instanceof Container container) {
         JButton button = findButton(container, text);
         if (button != null) return button;

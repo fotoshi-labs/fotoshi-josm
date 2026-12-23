@@ -10,6 +10,75 @@ public final class CoreTest {
   private CoreTest() {}
 
   public static void main(String[] args) throws Exception {
+    String largePhoto = "https://cdn.fotoshi.com/images/photo-123-2560.jpeg?v=rev";
+    check(
+        MediaGrant.mediumUrl(largePhoto)
+            .equals("https://cdn.fotoshi.com/images/photo-123-1280.jpeg?v=rev"),
+        "large default becomes 1280 with its revision");
+    check(MediaGrant.detailFilename(largePhoto).equals("photo-123-2048.jpeg"), "exact detail name");
+    String signed =
+        "https://cdn.fotoshi.com/browse/images/photo-123-2048.jpeg?Signature=example%7E_";
+    check(
+        MediaGrant.checkedGrant(signed, "photo-123-2048.jpeg").equals(signed), "signed detail URL");
+    for (String badGrant :
+        java.util.List.of(
+            signed.replace("2048", "2560"),
+            signed.replace("cdn.fotoshi.com", "evil.test"),
+            signed.replace("Signature", "Other"))) {
+      try {
+        MediaGrant.checkedGrant(badGrant, "photo-123-2048.jpeg");
+        throw new AssertionError("Wrong detail grant accepted");
+      } catch (java.io.IOException expected) {
+      }
+    }
+    var observations =
+        PhotoEvidence.parse(
+            Place.read(
+                """
+                {"shelter":"visible","surface":"paved","highway":"visible",
+                 "opening_hours":"visible","bench":null,"handrail":"no","unknown":"yes"}
+                """
+                    .getBytes(StandardCharsets.UTF_8)));
+    check(
+        observations.equals(
+            Map.of(
+                "shelter",
+                "visible",
+                "surface",
+                "paved",
+                "highway",
+                "visible",
+                "opening_hours",
+                "visible")),
+        "Only known positive gallery evidence survives");
+    check(PhotoEvidence.parse(jakarta.json.JsonValue.NULL).isEmpty(), "Null evidence is absent");
+    var shelter = new PhotoEvidence.Observation("shelter", observations.get("shelter"));
+    check(
+        !shelter.agrees(null) && shelter.agrees("yes") && !shelter.agrees("no"),
+        "Shelter compares with current OSM tag without inferring a negative");
+    var surface = new PhotoEvidence.Observation("surface", observations.get("surface"));
+    check(surface.agrees("asphalt") && !surface.agrees("gravel"), "Broad surface agreement");
+    GalleryHistory history = new GalleryHistory();
+    check(history.previous("") == null, "First gallery page has no predecessor");
+    check(history.next("", "second", 100).offset() == 100, "100-photo page offset");
+    check(history.next("second", "third", 30).offset() == 130, "Variable page sizes");
+    check(history.previous("third").offset() == 100, "Previous page preserves actual offset");
+    check(history.previous("second").offset() == 0, "Return to first page");
+    check(history.next("", "replacement", 27).offset() == 27, "Reloaded page length");
+    check(!history.contains("third"), "Forward navigation discards stale cursors");
+    history.reset();
+    check(history.size() == 1 && !history.contains("replacement"), "Photo/place reset");
+    javax.swing.JLabel metadata = PlainText.label();
+    metadata.setText("<html><img src='https://invalid.example/image'>");
+    check(
+        metadata.getClientProperty(javax.swing.plaf.basic.BasicHTML.propertyKey) == null,
+        "Metadata title never creates an HTML view");
+    String unsafe = "<html><img src='https://invalid.example/image'> & name";
+    check(!PlainText.tooltip(unsafe).contains("<img"), "Tooltip escapes external HTML");
+    check(PlainText.tooltip(unsafe).contains("&amp;"), "Tooltip escapes ampersands");
+    check(PlainText.tooltip(null) == null, "Empty tooltip remains empty");
+    check(
+        PlainText.message(unsafe).getText().equals(unsafe), "Confirmation preserves literal text");
     check(CoverageTile.typedOsmId("43373145", "w").equals("w43373145"), "typed tile identity");
     check(CoverageTile.typedOsmId("43373145", "").isEmpty(), "never guess bare identity");
     check(
@@ -39,6 +108,15 @@ public final class CoreTest {
     }
     var bounds = PhotoCanvas.imageBounds(800, 600, 1000, 500);
     check(bounds.equals(new Rectangle2D.Double(0, 100, 800, 400)), "letterbox");
+    var first = new org.openstreetmap.josm.data.Bounds(0, 0, .5, .5);
+    var overlap = new org.openstreetmap.josm.data.Bounds(.1, .1, .2, .2);
+    var disjoint = new org.openstreetmap.josm.data.Bounds(1, 1, 1.1, 1.1);
+    check(
+        !ReviewBounds.exceedsLimit(ReviewBounds.regions(java.util.List.of(first, overlap))),
+        "Review cap counts overlapping downloads once");
+    check(
+        ReviewBounds.exceedsLimit(ReviewBounds.regions(java.util.List.of(first, disjoint))),
+        "Review cap counts disjoint regions");
     var crop = PhotoCanvas.crop(bounds, new Point(200, 200), new Point(600, 400));
     check(crop.equals(new Rectangle2D.Double(.25, .25, .5, .5)), "normalized crop");
     check(
@@ -60,26 +138,40 @@ public final class CoreTest {
       } catch (IllegalArgumentException expected) {
       }
     }
-    String largePhoto = "https://cdn.fotoshi.com/images/photo-123-2560.jpeg?v=rev";
+    var compact =
+        Photo.fromOverlay(
+            jakarta.json.Json.createObjectBuilder()
+                .add("oid", "photo123")
+                .add("creator_name", "Display Name")
+                .add("username", "strabo")
+                .add("captured_at", "2026-06-03T09:10:00Z")
+                .add("license", "CC-BY-4.0")
+                .add("display_url", "https://cdn.fotoshi.com/images/photo123-1280.jpeg")
+                .build());
     check(
-        MediaGrant.mediumUrl(largePhoto)
-            .equals("https://cdn.fotoshi.com/images/photo-123-1280.jpeg?v=rev"),
-        "large default becomes 1280 with its revision");
-    check(MediaGrant.detailFilename(largePhoto).equals("photo-123-2048.jpeg"), "exact detail name");
-    String signed = "https://cdn.fotoshi.com/browse/images/photo-123-2048.jpeg?Signature=example%7E_";
-    check(
-        MediaGrant.checkedGrant(signed, "photo-123-2048.jpeg").equals(signed), "signed detail URL");
-    for (String badGrant :
-        java.util.List.of(
-            signed.replace("2048", "2560"),
-            signed.replace("cdn.fotoshi.com", "evil.test"),
-            signed.replace("Signature", "Other"))) {
-      try {
-        MediaGrant.checkedGrant(badGrant, "photo-123-2048.jpeg");
-        throw new AssertionError("Wrong detail grant accepted");
-      } catch (java.io.IOException expected) {
-      }
+        compact.compactMetadata().equals("@strabo | 2026-06-03 | CC-BY"),
+        "Compact metadata uses actual username rather than display name");
+    check(compact.profileUrl().equals("https://fotoshi.com/user/strabo"), "Canonical profile link");
+    for (String handle : java.util.List.of("anon", "", "../admin", "x/y", "x?next=evil")) {
+      Photo invalidProfile = new Photo("id", "creator", "", "", "", "", "", "", null, null, handle);
+      check(invalidProfile.profileUrl().isEmpty(), "No anonymous or malformed profile link");
     }
+    var coarse =
+        new Photo(
+            "id",
+            "Display Name",
+            "2026-06-03",
+            "month",
+            "CC-BY-SA-4.0",
+            "",
+            "",
+            "",
+            null,
+            null,
+            "");
+    check(
+        coarse.compactMetadata().equals("Display Name | 2026-06 | CC-BY-SA"),
+        "No invented handle or capture-day precision");
     String json =
         """
 {"version":"osm_overlay_v1","place":{"fid":"place1","loc":[8.5,47.3],"osm_type":null,"osm_id":null,"overture_id":"gers1","category":"Cafe","tags":{"primary":{"amenity":"cafe"}},"image_count":1,"images":[{"oid":"photo123","creator_name":null,"username":"mapper","captured_at":"2026-10-03T12:30:00Z","license":"CC-BY-4.0","display_url":"https://cdn.fotoshi.com/images/photo123-1280.jpeg","thumbnail_url":"https://cdn.fotoshi.com/thumbnails/photo123.jpeg","fotoshi_url":"https://fotoshi.com/photo/photo123"}]}}
@@ -144,6 +236,17 @@ public final class CoreTest {
     Photo photo = place.photos().getFirst();
     check(photo.creator().equals("mapper"), "null creator fallback");
     check(photo.captured().equals("2026-10-03"), "do not display exact capture timestamp");
+    check("2026-10-03".equals(photo.surveyDate()), "Legacy timestamp supplies exact survey date");
+    var malformedCapture =
+        Photo.fromOverlay(
+            jakarta.json.Json.createObjectBuilder()
+                .add("oid", "bad-date-photo")
+                .add("captured_at", "2026-10-03Tbad")
+                .add("display_url", "https://cdn.fotoshi.com/images/bad-date-photo-1280.jpeg")
+                .build());
+    check(
+        malformedCapture.surveyDate().isEmpty(),
+        "Malformed capture timestamp is not a survey date");
     check(photo.precision().equals("unspecified"), "do not invent source date precision");
     check(
         photo.websiteUrl().equals("https://fotoshi.com/photo/photo123"),
