@@ -30,6 +30,7 @@ final class ReviewPanel extends JPanel {
     }
   }
 
+  private final JCheckBox allPlaces = new JCheckBox(tr("Review all places"));
   private final JCheckBox missing = new JCheckBox(tr("Places to add"), true);
   private final JCheckBox tags = new JCheckBox(tr("Tag suggestions"), true);
   private final JCheckBox reviewed = new JCheckBox(tr("Show reviewed"));
@@ -87,6 +88,7 @@ final class ReviewPanel extends JPanel {
     status.setWrapStyleWord(true);
     setBorder(BorderFactory.createEmptyBorder(8, 8, 8, 8));
     JPanel filters = new JPanel(new GridLayout(0, 1, 0, 4));
+    filters.add(allPlaces);
     filters.add(missing);
     filters.add(tags);
     filters.add(reviewed);
@@ -120,10 +122,9 @@ final class ReviewPanel extends JPanel {
     username.addActionListener(e -> apply.doClick());
     order.setSelectedIndex(1);
     options.add(order);
-    JPanel toolbar = new JPanel();
-    toolbar.setLayout(new BoxLayout(toolbar, BoxLayout.Y_AXIS));
-    toolbar.add(refresh);
-    toolbar.add(retrySkipped);
+    JPanel toolbar = new JPanel(new BorderLayout(0, 4));
+    toolbar.add(refresh, BorderLayout.NORTH);
+    toolbar.add(retrySkipped, BorderLayout.SOUTH);
     queueControls.setLayout(new BoxLayout(queueControls, BoxLayout.Y_AXIS));
     queueControls.add(filters);
     queueControls.add(options);
@@ -234,6 +235,12 @@ final class ReviewPanel extends JPanel {
     retrySkipped.addActionListener(
         e -> {
           skipped.clear();
+          update();
+        });
+    allPlaces.addActionListener(
+        e -> {
+          missing.setEnabled(!allPlaces.isSelected());
+          tags.setEnabled(!allPlaces.isSelected());
           update();
         });
     for (var control : List.of(missing, tags, reviewed)) control.addActionListener(e -> update());
@@ -491,6 +498,7 @@ final class ReviewPanel extends JPanel {
   }
 
   private boolean eligible(Entry entry) {
+    if (allPlaces.isSelected()) return true;
     var object = localObject(entry.place());
     if (object == null) return missing.isSelected() && entry.place().osmId().isBlank();
     return tags.isSelected()
@@ -567,7 +575,7 @@ final class ReviewPanel extends JPanel {
     var object =
         ReferenceTags.object(entry.place(), MainApplication.getLayerManager().getEditDataSet());
     String photoId =
-        object == null
+        allPlaces.isSelected() || object == null
             ? entry.photoId()
             : entry.tags().stream()
                 .filter(item -> !Objects.equals(object.get(item.key()), item.value()))

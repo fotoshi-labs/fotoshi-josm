@@ -37,6 +37,8 @@ OpenStreetMap, Fotoshi contributors and Overture Maps. The viewer can dock,
 enlarge photos, zoom and pan, and fit the map to a place or photo. Photos load
 at up to 1280 pixels by default; **Load more detail** requests a 2048-pixel rendition.
 Review mode lists photographed places and tag suggestions within downloaded map areas.
+Choose **Filters → Review all places** to include mapped places with no suggested changes.
+Apply a username to review your own photos. **Show reviewed** also lists completed places.
 Selecting an object with a Fotoshi photo tag can open its exact photo even when
 its place is outside the loaded coverage.
 
@@ -58,6 +60,12 @@ not arbitrary prose; review the result before copying. Formatting has its own Un
 Suggestions depend on available API data, supported mapping versions and photo
 evidence. Some values are copy-only. Network limits, removed photos or unsupported
 suggestions can make actions unavailable. Photos and source attributes may be outdated.
+
+## Changelog
+
+### [2.0.2](https://github.com/fotoshi-labs/fotoshi-josm/releases/tag/2.0.2)
+
+- Added **Review → Filters → Review all places** so you can review photographed places already mapped in OpenStreetMap, even when there are no tag suggestions.
 
 ## Development and support
 

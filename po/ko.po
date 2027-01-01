@@ -1035,3 +1035,6 @@ msgstr "연결된 사진"
 
 msgid "Tagged photo unavailable"
 msgstr "연결된 사진을 사용할 수 없습니다"
+
+msgid "Review all places"
+msgstr "모든 장소 검토"
