@@ -1051,3 +1051,6 @@ msgstr "Fotos etiquetadas"
 
 msgid "Tagged photo unavailable"
 msgstr "Foto etiquetada no disponible"
+
+msgid "Review all places"
+msgstr "Revisar todos los lugares"

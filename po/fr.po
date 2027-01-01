@@ -1055,3 +1055,6 @@ msgstr "Photos liées"
 
 msgid "Tagged photo unavailable"
 msgstr "Photo liée indisponible"
+
+msgid "Review all places"
+msgstr "Vérifier tous les lieux"

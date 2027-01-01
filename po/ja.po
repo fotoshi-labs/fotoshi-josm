@@ -1043,3 +1043,6 @@ msgstr "タグ付けされた写真"
 
 msgid "Tagged photo unavailable"
 msgstr "タグ付けされた写真を利用できません"
+
+msgid "Review all places"
+msgstr "すべての場所を確認"

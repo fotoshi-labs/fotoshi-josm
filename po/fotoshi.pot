@@ -967,6 +967,9 @@ msgstr ""
 msgid "Redo"
 msgstr ""
 
+msgid "Review all places"
+msgstr ""
+
 msgid "Review area too large. Use a smaller OSM layer."
 msgstr ""
 

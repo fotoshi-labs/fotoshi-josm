@@ -2,7 +2,7 @@
 
 Generated from [po/fotoshi.pot](../po/fotoshi.pot). Edit English copy in Java source, then run `./scripts/extract-translations.sh`; do not edit this list by hand.
 
-205 messages. English is the source language. Plugin catalogues ship for Brazilian Portuguese, Spanish, French, German, Italian, Korean and Japanese.
+206 messages. English is the source language. Plugin catalogues ship for Brazilian Portuguese, Spanish, French, German, Italian, Korean and Japanese.
 
 Preserve `{0}`, `{1}`, etc., plural variants, and doubled apostrophes (`''`, required by MessageFormat). Keep brands and licence codes unchanged. See [localization](LOCALIZATION.md) for the PO review/compilation workflow.
 
@@ -189,6 +189,7 @@ Preserve `{0}`, `{1}`, etc., plural variants, and doubled apostrophes (`''`, req
 | Wheel: zoom; Shift-drag or right-drag: pan |  |
 | Done |  |
 | Redo |  |
+| Review all places |  |
 | Review area too large. Use a smaller OSM layer. |  |
 | Scanning… {0} checked |  |
 | Scan incomplete. {0} pending |  |
